@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annabel · Social media manager and model</title>
+<meta name="description" content="Annabel, social media manager and model in Lagos.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{--bg:#FFFFFF;--soft:#FFF0F7;--ink:#111111;--ink-2:#4D4D4D;--ink-3:#6B6B6B;--line:#EDEDED;--pink:#D4247C;--pink-deep:#A3135C;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink-deep);outline-offset:3px;border-radius:4px}
+.col{max-width:960px;margin-inline:auto;padding-inline:clamp(1rem,3vw,1.5rem)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .col{display:flex;justify-content:space-between;align-items:center;height:3.6rem}
+.bar b{font-weight:900;font-size:1.35rem;letter-spacing:-.04em}
+.bar b i{font-style:normal;color:var(--pink)}
+.bar a{font-weight:700;font-size:.9rem;text-decoration:none;background:var(--ink);color:#fff;padding:.5rem 1rem;border-radius:10px}
+.bar a:hover{background:var(--pink-deep)}
+
+/* profile header */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,6vw,5.5rem);align-items:center;padding-block:clamp(2rem,5vw,3.5rem) 2rem}
+.ring{width:clamp(120px,20vw,168px);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,var(--pink),#FFB3D7,var(--pink-deep),var(--pink))}
+.motion .ring{animation:spin 8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.ring .in{width:100%;height:100%;border-radius:50%;border:4px solid #fff;overflow:hidden;background:#ddd}
+.motion .ring .in{animation:spin 8s linear infinite reverse}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.p-top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.p-top h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.btn{font-weight:700;font-size:.9rem;padding:.5rem 1.1rem;border-radius:10px;border:0;cursor:pointer;text-decoration:none;background:var(--soft);transition:background .2s}
+.btn:hover{background:#FFDDEE}
+.btn.pk{background:var(--pink);color:#fff}
+.btn.pk:hover{background:var(--pink-deep)}
+.counts{display:flex;gap:2.2rem;list-style:none;margin:1.1rem 0}
+.counts b{font-weight:800}
+.bio b{display:block;font-weight:700}
+.bio p{color:var(--ink-2);max-width:44ch}
+.bio a{color:var(--pink-deep);font-weight:600;text-decoration:none}
+
+/* highlights */
+.hl{display:flex;gap:clamp(1rem,3vw,2.4rem);overflow-x:auto;scrollbar-width:none;padding-block:.5rem 2rem}
+.hl::-webkit-scrollbar{display:none}
+.hl button{flex:none;display:flex;flex-direction:column;align-items:center;gap:.5rem;background:none;border:0;cursor:pointer;width:5.4rem}
+.hl .c{width:4.6rem;height:4.6rem;border-radius:50%;padding:3px;border:2px solid var(--line);transition:border-color .3s,transform .3s var(--ease)}
+.hl button:hover .c{border-color:var(--pink);transform:scale(1.06)}
+.hl .c span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--soft);font-weight:900;font-size:1.25rem;color:var(--pink-deep);overflow:hidden}
+.hl .c img{width:100%;height:100%;object-fit:cover}
+.hl small{font-size:.8rem;font-weight:600;white-space:nowrap}
+
+/* tabs and grid */
+.tabs{display:flex;justify-content:center;gap:3rem;border-top:1px solid var(--line)}
+.tabs button{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:1rem 0;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-top-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-bottom:3rem}
+.post{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--soft);cursor:pointer;transition:opacity .4s,scale .4s var(--ease)}
+.post.hide{display:none}
+.post img{width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease)}
+.post:hover img{scale:1.05}
+.post .ov{position:absolute;inset:0;background:rgba(17,17,17,.55);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;opacity:0;transition:opacity .3s}
+.post:hover .ov,.post:focus-visible .ov{opacity:1}
+.post .ov b{font-size:1.05rem}
+.post .ov span{font-size:.9rem;opacity:.9}
+.post.stat{background:var(--pink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(.8rem,2vw,1.4rem)}
+.post.stat.dark{background:var(--ink)}
+.post.stat.soft{background:var(--soft);color:var(--ink)}
+.post.stat .n{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:900;letter-spacing:-.05em;line-height:.9}
+.post.stat p{font-size:clamp(.8rem,1.4vw,.98rem);font-weight:600}
+.post.stat small{font-size:clamp(.72rem,1.2vw,.85rem);font-weight:500}
+.heart{position:absolute;left:50%;top:50%;width:5rem;height:5rem;translate:-50% -50%;color:#fff;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.heart.go{animation:pop .9s var(--ease)}
+@keyframes pop{0%{opacity:0;scale:.2}20%{opacity:1;scale:1.15}40%{scale:.95}70%{opacity:1;scale:1}100%{opacity:0;scale:1.1}}
+
+/* story viewer */
+.story{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center}
+.story.open{display:flex}
+.card{position:relative;width:min(92vw,400px);aspect-ratio:9/16;max-height:92svh;border-radius:16px;overflow:hidden;background:var(--pink);color:#fff}
+.card .bars{position:absolute;top:.7rem;left:.7rem;right:.7rem;display:flex;gap:4px;z-index:3}
+.card .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.card .bars i b{display:block;height:100%;width:0;background:#fff}
+.card .who{position:absolute;top:1.5rem;left:.9rem;right:.9rem;z-index:3;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
+.card .who button{background:none;border:0;cursor:pointer;width:2rem;height:2rem;display:grid;place-items:center}
+.card .who svg{width:1.2rem;height:1.2rem}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;padding:1.6rem 1.4rem 2rem}
+.slide.on{display:flex}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.slide.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 50%,rgba(0,0,0,.6))}
+.slide h3{font-size:2.2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.slide p{font-size:1.05rem;margin-top:.6rem;font-weight:500}
+.slide .n{font-size:4.6rem;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.slide.ink{background:var(--ink)}
+.slide.soft{background:var(--soft);color:var(--ink)}
+.tap{position:absolute;top:0;bottom:0;width:40%;z-index:2;background:none;border:0;cursor:pointer}
+.tap.l{left:0}.tap.r{right:0}
+
+.contact{background:var(--soft);padding-block:clamp(3.5rem,8vw,6rem);text-align:center}
+.contact h2{font-size:clamp(2rem,6vw,3.8rem);font-weight:900;letter-spacing:-.05em;line-height:1}
+.contact p{color:var(--ink-2);margin:1rem auto 0;max-width:40ch}
+.contact .row{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
+.contact .btn{font-size:1rem;padding:.9rem 1.4rem}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--ink-3);padding-block:1.4rem}
+@media (max-width:640px){
+  .prof{grid-template-columns:1fr;justify-items:start;gap:1.2rem}
+  .counts{gap:1.4rem}
+  .tabs{gap:1.6rem}
+  .tabs button{font-size:.75rem}
+  .grid{gap:2px}
+  .post .ov{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="col"><b>annabel<i>.</i></b><a href="#contact">Book</a></div></header>
+
+<main class="col">
+  <section class="prof" aria-labelledby="nm">
+    <div class="ring"><div class="in"><img src="assets/img/annabel-smile.jpg" alt="Annabel smiling" width="926" height="1280" fetchpriority="high"></div></div>
+    <div>
+      <div class="p-top"><h1 id="nm">Annabel</h1><a class="btn pk" href="#contact">Work with me</a><a class="btn" href="mailto:hello@annabel.cv">Email</a></div>
+      <ul class="counts"><li><b>3</b> brands managed</li><li><b>4</b> studio looks</li><li><b>Lagos</b></li></ul>
+      <div class="bio"><b>Social media manager and model</b><p>I plan, shoot and post content for beauty, food and fashion brands, and I model for brands that want someone who knows the camera from both sides.</p><a href="#grid">See the work</a></div>
+    </div>
+  </section>
+
+  <nav class="hl" aria-label="Highlights">
+    <button type="button" data-story="0"><span class="c"><span>K</span></span><small>Kora Skin</small></button>
+    <button type="button" data-story="1"><span class="c"><span>B</span></span><small>Bùkà Lagos</small></button>
+    <button type="button" data-story="2"><span class="c"><span>T</span></span><small>Thread &amp; Tide</small></button>
+    <button type="button" data-story="3"><span class="c"><img src="assets/img/annabel-chair.jpg" alt=""></span><small>Modelling</small></button>
+    <button type="button" data-story="4"><span class="c"><span>S</span></span><small>Services</small></button>
+  </nav>
+
+  <div class="tabs" role="tablist" aria-label="Filter posts">
+    <button role="tab" aria-selected="true" data-f="all">All</button>
+    <button role="tab" aria-selected="false" data-f="brand">Brand work</button>
+    <button role="tab" aria-selected="false" data-f="model">Modelling</button>
+  </div>
+  <div class="grid" id="grid">
+    <figure class="post" data-k="model" tabindex="0"><img src="assets/img/annabel-profile.jpg" alt="Annabel standing in profile" width="948" height="1280"><figcaption class="ov"><b>Studio, 2026</b><span>Profile in white and denim</span></figcaption><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.1-8-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8 3.1C20 15.9 12 21 12 21z"/></svg></figure>
+    <div class="post stat" data-k="brand" tabindex="0"><p>Kora Skin · Instagram</p><span class="n">31K</span><small>followers, from 4,200 in eight months</small></div>
+    <figure class="post" data-k="model" tabindex="0"><img src="assets/img/annabel-floor.jpg" alt="Annabel seated on the studio floor" width="972" height="1280"><figcaption class="ov"><b>Studio, 2026</b><span>Floor pose</span></figcaption><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.1-8-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8 3.1C20 15.9 12 21 12 21z"/></svg></figure>
+    <div class="post stat dark" data-k="brand" tabindex="0"><p>Thread &amp; Tide · TikTok</p><span class="n">2.6M</span><small>views on try-ons I modelled. Restock sold out in three days.</small></div>
+    <figure class="post" data-k="model" tabindex="0"><img src="assets/img/annabel-smile.jpg" alt="Annabel smiling on a chair" width="926" height="1280"><figcaption class="ov"><b>Studio, 2026</b><span>Chair, smiling</span></figcaption><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.1-8-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8 3.1C20 15.9 12 21 12 21z"/></svg></figure>
+    <div class="post stat soft" data-k="brand" tabindex="0"><p>Bùkà Lagos · Reels</p><span class="n">+38%</span><small>reservations booked through Instagram</small></div>
+    <figure class="post" data-k="model" tabindex="0"><img src="assets/img/annabel-chair.jpg" alt="Annabel behind a wooden chair" width="912" height="1280"><figcaption class="ov"><b>Studio, 2026</b><span>Chair, direct</span></figcaption><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.1-8-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8 3.1C20 15.9 12 21 12 21z"/></svg></figure>
+    <div class="post stat" data-k="brand" tabindex="0"><p>What I run</p><span class="n">5×</span><small>posts a week per brand, planned a month ahead</small></div>
+    <div class="post stat dark" data-k="model" tabindex="0"><p>Modelling</p><span class="n">UGC</span><small>Commercial, beauty and lifestyle. Comp card on request.</small></div>
+  </div>
+</main>
+
+<section class="contact" id="contact" aria-labelledby="ct">
+  <div class="col">
+    <h2 id="ct">Slide into my inbox</h2>
+    <p>Tell me the brand, the date and what you need. I reply within two working days.</p>
+    <div class="row"><a class="btn pk" href="mailto:hello@annabel.cv">hello@annabel.cv</a><a class="btn" href="https://www.instagram.com/" rel="noopener" style="background:#fff">Instagram ↗</a></div>
+    <div class="foot"><span>© 2026 Annabel · Lagos</span><span>Sample portfolio. Brand names and figures are illustrative.</span></div>
+  </div>
+</section>
+
+<div class="story" role="dialog" aria-modal="true" aria-label="Highlight">
+  <div class="card">
+    <div class="bars" aria-hidden="true"></div>
+    <div class="who"><span>annabel</span><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="slides"></div>
+    <button type="button" class="tap l" aria-label="Previous"></button><button type="button" class="tap r" aria-label="Next"></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var motion=document.documentElement.classList.contains('motion');
+  var S=[
+    [{c:'',h:'Kora Skin',p:'Skincare brand. I run Instagram and TikTok.'},{c:'ink',n:'4.2K → 31K',p:'Instagram followers in eight months.'},{c:'soft',h:'The plan',p:'Five posts a week: routines, reviews and launch teasers.'}],
+    [{c:'soft',h:'Bùkà Lagos',p:'Restaurant in Lekki. Instagram Reels.'},{c:'',n:'+38%',p:'Reservations booked through Instagram.'},{c:'ink',h:'The format',p:"A weekly Reel of what's on the pot, filmed before service."}],
+    [{c:'ink',h:'Thread & Tide',p:'Fashion label. TikTok.'},{c:'',n:'2.6M',p:'Views on try-on videos I modelled.'},{c:'soft',h:'The result',p:'The restock sold out in three days.'}],
+    [{c:'photo',img:'assets/img/annabel-smile.jpg',h:'Modelling',p:'Commercial, beauty and lifestyle.'},{c:'photo',img:'assets/img/annabel-profile.jpg',h:'UGC',p:'Filmed and edited by me.'},{c:'ink',h:'Comp card',p:'On request. Email hello@annabel.cv'}],
+    [{c:'',h:'Services',p:'Social media management, calendars and captions.'},{c:'soft',h:'Video',p:'Short-form video and UGC.'},{c:'ink',h:'On camera',p:'Brand shoots and modelling.'}]
+  ];
+  var box=document.querySelector('.story'),bars=box.querySelector('.bars'),slides=box.querySelector('.slides'),cur=0,si=0,timer=null,opener=null;
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function render(){
+    var set=S[cur];bars.innerHTML=set.map(function(){return'<i><b></b></i>'}).join('');
+    slides.innerHTML=set.map(function(s){return'<div class="slide '+s.c+'">'+(s.img?'<img src="'+s.img+'" alt="">':'')+(s.n?'<span class="n">'+esc(s.n)+'</span>':'<h3>'+esc(s.h)+'</h3>')+'<p>'+esc(s.p)+'</p></div>'}).join('');
+    show(0);
+  }
+  function show(i){
+    var set=S[cur];if(i>=set.length){if(cur<S.length-1){cur++;render()}else close();return}if(i<0)i=0;si=i;
+    [].forEach.call(slides.children,function(el,k){el.classList.toggle('on',k===i)});
+    [].forEach.call(bars.children,function(el,k){var b=el.firstChild;b.style.transition='none';b.style.width=k<i?'100%':'0%'});
+    clearTimeout(timer);var b=bars.children[i].firstChild;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition=motion?'width 4.5s linear':'none';b.style.width='100%'})});
+    timer=setTimeout(function(){show(si+1)},motion?4500:9000);
+  }
+  function open(i,btn){opener=btn;cur=i;box.classList.add('open');render();box.querySelector('.x').focus()}
+  function close(){clearTimeout(timer);box.classList.remove('open');if(opener)opener.focus()}
+  document.querySelectorAll('[data-story]').forEach(function(b){b.addEventListener('click',function(){open(+b.dataset.story,b)})});
+  box.querySelector('.x').addEventListener('click',close);
+  box.querySelector('.tap.r').addEventListener('click',function(){show(si+1)});
+  box.querySelector('.tap.l').addEventListener('click',function(){show(si-1)});
+  box.addEventListener('click',function(e){if(e.target===box)close()});
+  addEventListener('keydown',function(e){if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(si+1);if(e.key==='ArrowLeft')show(si-1)});
+  // tabs
+  var tabs=document.querySelectorAll('.tabs button'),posts=document.querySelectorAll('.post');
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});var f=t.dataset.f;posts.forEach(function(p){p.classList.toggle('hide',f!=='all'&&p.dataset.k!==f)})})});
+  // double tap heart
+  document.querySelectorAll('.post').forEach(function(p){var h=p.querySelector('.heart');if(!h)return;p.addEventListener('dblclick',function(){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')})});
+})();
+</script>
+</body>
+</html>
