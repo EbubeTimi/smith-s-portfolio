@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annabel · Atelier</title>
+<meta name="description" content="Annabel, social media manager and model in Lagos.">
+<meta name="theme-color" content="#6F6A63">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{--greige:#6F6A63;--greige-2:#8A857D;--greige-d:#4E4A44;--linen:#D8D4CE;--linen-2:#C6C1BA;--ink:#141312;--ink-2:#4A4743;--ease:cubic-bezier(.22,1,.36,1);--slow:cubic-bezier(.65,0,.35,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--linen);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-weight:300;font-size:1.06rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--ink);color:#F4F2EE}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.it{font-family:"Italiana",serif;font-weight:400}
+.wrap{max-width:1380px;margin-inline:auto;padding-inline:clamp(1.2rem,4vw,3.5rem)}
+
+.top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.6rem clamp(1.2rem,4vw,3.5rem);color:#F4F2EE;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.top nav{display:flex;gap:2.2rem}
+.top a{text-decoration:none;position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-.3rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;background:radial-gradient(120% 90% at 50% 30%,var(--greige-2),var(--greige) 55%,var(--greige-d));overflow:hidden;color:#F4F2EE}
+.hero .nm{position:absolute;left:0;right:0;top:50%;translate:0 -58%;text-align:center;font-family:"Italiana";font-size:clamp(4rem,16vw,15rem);line-height:1;letter-spacing:.32em;padding-left:.32em;white-space:nowrap;color:rgba(241,238,232,.92)}
+.motion .hero .nm{letter-spacing:1.2em;opacity:0;filter:blur(12px);transition:letter-spacing 2.6s var(--slow),opacity 2s var(--ease),filter 2s var(--ease)}
+.motion.ready .hero .nm{letter-spacing:.32em;opacity:1;filter:none}
+.hero .fig{position:absolute;left:50%;bottom:0;height:88%;translate:-50% 0;z-index:2}
+.hero .fig img{height:100%;width:auto;filter:drop-shadow(0 40px 60px rgba(20,19,18,.35))}
+.motion .hero .fig{opacity:0;translate:-50% 6%;transition:opacity 2s var(--ease) .6s,translate 2.4s var(--ease) .6s}
+.motion.ready .hero .fig{opacity:1;translate:-50% 0}
+.hero .cn{position:absolute;z-index:3;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.cn.a{left:clamp(1.2rem,4vw,3.5rem);bottom:2rem}
+.cn.b{right:clamp(1.2rem,4vw,3.5rem);bottom:2rem;text-align:right}
+.motion .hero .cn{opacity:0;transition:opacity 1.6s var(--ease) 1.6s}
+.motion.ready .hero .cn{opacity:1}
+
+/* statement */
+.stmt{padding-block:clamp(6rem,14vw,12rem);text-align:center}
+.stmt p{font-family:"Italiana";font-size:clamp(1.9rem,4.2vw,3.6rem);line-height:1.2;max-width:24ch;margin-inline:auto}
+.stmt small{display:block;margin-top:2rem;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+
+/* index */
+.index{padding-bottom:clamp(6rem,12vw,10rem)}
+.ih{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:1rem;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
+.ih h2{font-family:"Italiana";font-size:clamp(2.6rem,6vw,5rem);letter-spacing:0;text-transform:none;line-height:1}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:1.5rem;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--linen-2);transition:padding .6s var(--ease),color .4s;cursor:default}
+.rows li:hover{padding-inline:1.2rem;color:var(--greige-d)}
+.rows .t{font-family:"Italiana";font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1}
+.rows span{font-size:.92rem;color:var(--ink-2)}
+.rows .r{text-align:right;font-weight:500;color:var(--ink);white-space:nowrap}
+.peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:3/4;pointer-events:none;z-index:50;overflow:hidden;opacity:0;scale:.85;transition:opacity .45s var(--ease),scale .6s var(--ease);background:var(--greige)}
+.peek.on{opacity:1;scale:1}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;font-family:"Italiana";font-size:2.2rem;line-height:1.1;color:#F4F2EE}
+
+/* portraits */
+.port{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,2vw,1.8rem);padding-bottom:clamp(6rem,12vw,10rem)}
+.port figure{position:relative;overflow:hidden}
+.port img{width:100%;height:100%;object-fit:cover;transition:scale 1.6s var(--ease)}
+.port figure:hover img{scale:1.04}
+.port figcaption{margin-top:.8rem;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.p1{grid-column:1/6;aspect-ratio:3/4}
+.p2{grid-column:7/13;aspect-ratio:4/5;margin-top:22%}
+.p3{grid-column:3/8;aspect-ratio:4/5;margin-top:-6%}
+.p4{grid-column:9/12;aspect-ratio:3/4;margin-top:12%}
+.port .imgw{overflow:hidden;height:100%}
+.motion .port .imgw{clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--slow)}
+.motion .port .in .imgw{clip-path:inset(0)}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);padding-bottom:clamp(6rem,12vw,10rem)}
+.svc h2{font-family:"Italiana";font-size:clamp(2.6rem,6vw,5rem);line-height:1}
+.svc p{margin-top:1.2rem;color:var(--ink-2);max-width:32ch}
+.svc dl{border-top:1px solid var(--ink)}
+.svc dt{font-family:"Italiana";font-size:1.8rem;padding-top:1.3rem}
+.svc dd{color:var(--ink-2);padding-bottom:1.3rem;border-bottom:1px solid var(--linen-2)}
+
+/* bookings */
+.book{background:var(--ink);color:#F4F2EE;padding-block:clamp(6rem,12vw,10rem) 2rem;text-align:center}
+.book h2{font-family:"Italiana";font-size:clamp(3.4rem,11vw,10rem);line-height:1}
+.book p{max-width:40ch;margin:1.5rem auto 0;color:#C4BFB7}
+.book a.m{display:inline-block;margin-top:2.5rem;font-family:"Italiana";font-size:clamp(1.5rem,3.6vw,2.8rem);text-decoration:none;border-bottom:1px solid rgba(241,238,232,.5);padding-bottom:.2rem;transition:border-color .4s,letter-spacing .8s var(--ease)}
+.book a.m:hover{border-color:#F4F2EE;letter-spacing:.04em}
+.book .ig{display:block;margin-top:1.2rem;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:6rem;padding-top:1rem;border-top:1px solid #2F2D2A;font-size:.8rem;color:#9A958D;text-align:left}
+
+.motion .rv{opacity:0;translate:0 24px;transition:opacity 1.6s var(--ease),translate 1.6s var(--ease)}
+.motion .rv.in{opacity:1;translate:0 0}
+@media (max-width:820px){
+  .top nav{display:none}
+  .hero .nm{font-size:16vw;letter-spacing:.18em;top:22%}
+  .motion.ready .hero .nm{letter-spacing:.18em}
+  .rows li{grid-template-columns:1fr auto;gap:.3rem 1rem}
+  .rows li span:not(.r){grid-column:1}
+  .port{grid-template-columns:1fr 1fr}
+  .p1,.p2,.p3,.p4{grid-column:auto;margin-top:0}
+  .p2,.p4{margin-top:3rem}
+  .svc{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><a href="#">Annabel</a><nav aria-label="Sections"><a href="#index">Work</a><a href="#portraits">Portraits</a><a href="#bookings">Bookings</a></nav></header>
+
+<main>
+  <section class="hero" aria-labelledby="nm">
+    <h1 class="nm" id="nm">ANNABEL</h1>
+    <figure class="fig"><img src="../assets/cut/annabel-chair.webp" alt="Annabel seated behind a wooden chair in a white tank and light denim" width="910" height="1218" fetchpriority="high"></figure>
+    <p class="cn a">Social media manager<br>Model</p>
+    <p class="cn b">Lagos<br>Bookings open</p>
+  </section>
+
+  <section class="stmt wrap rv" aria-label="About">
+    <p>I build social media for brands, and I am often the face in the frame.</p>
+    <small>Beauty · Food · Fashion</small>
+  </section>
+
+  <section class="index wrap" id="index" aria-labelledby="ix">
+    <div class="ih rv"><h2 id="ix">Index of work</h2><span>Selected</span></div>
+    <ul class="rows">
+      <li class="rv" data-peek="tx" data-tx="31K followers"><span class="t">Kora Skin</span><span>Skincare</span><span>Instagram and TikTok, five posts a week</span><span class="r">4.2K to 31K</span></li>
+      <li class="rv" data-peek="tx" data-tx="+38% bookings"><span class="t">Bùkà Lagos</span><span>Restaurant</span><span>Weekly kitchen Reels before service</span><span class="r">+38% bookings</span></li>
+      <li class="rv" data-peek="img" data-img="../assets/img/annabel-profile.jpg"><span class="t">Thread &amp; Tide</span><span>Fashion</span><span>TikTok try-ons, modelled by me</span><span class="r">2.6M views</span></li>
+      <li class="rv" data-peek="img" data-img="../assets/img/annabel-chair.jpg"><span class="t">Studio portraits</span><span>Modelling</span><span>White tank, light denim, gold</span><span class="r">2026</span></li>
+    </ul>
+  </section>
+
+  <section class="port wrap" id="portraits" aria-label="Portraits">
+    <figure class="p1 rv"><div class="imgw"><img src="../assets/img/annabel-profile.jpg" alt="Annabel standing in profile" width="948" height="1280" loading="lazy"></div></figure>
+    <figure class="p2 rv"><div class="imgw"><img src="../assets/img/annabel-floor.jpg" alt="Annabel seated on the studio floor" width="972" height="1280" loading="lazy"></div></figure>
+    <figure class="p3 rv"><div class="imgw"><img src="../assets/img/annabel-smile.jpg" alt="Annabel smiling on a wooden chair" width="926" height="1280" loading="lazy"></div></figure>
+    <figure class="p4 rv"><div class="imgw"><img src="../assets/img/annabel-chair.jpg" alt="Annabel seated behind a chair" width="912" height="1280" loading="lazy"></div></figure>
+  </section>
+
+  <section class="svc wrap" aria-labelledby="sv">
+    <div class="rv"><h2 id="sv">Services</h2><p>Book one, or let me handle the account from plan to post.</p></div>
+    <dl class="rv">
+      <dt>Social media management</dt><dd>Calendars, captions, posting, community replies and a monthly report.</dd>
+      <dt>Content and UGC</dt><dd>Short-form video and photos, filmed and edited by me.</dd>
+      <dt>Modelling</dt><dd>Commercial, beauty and lifestyle. Comp card on request.</dd>
+      <dt>Brand shoots</dt><dd>Planned, styled and fronted.</dd>
+    </dl>
+  </section>
+
+  <section class="book" id="bookings" aria-labelledby="bk">
+    <div class="wrap">
+      <h2 id="bk" class="rv">Bookings</h2>
+      <p class="rv">Tell me the brand, the date and what you need. I reply within two working days.</p>
+      <a class="m" href="mailto:hello@annabel.cv">hello@annabel.cv</a>
+      <a class="ig" href="https://www.instagram.com/" rel="noopener">Instagram ↗</a>
+      <div class="foot"><span>© 2026 Annabel · Lagos</span><span>Sample portfolio. Brand names and figures are illustrative.</span></div>
+    </div>
+  </section>
+</main>
+<div class="peek" aria-hidden="true"><img src="../assets/img/annabel-profile.jpg" alt="" style="display:none"><span class="tx"></span></div>
+
+<script>
+(function(){
+  var root=document.documentElement,motion=root.classList.contains('motion');setTimeout(function(){root.classList.add('ready')},120);
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  var peek=document.querySelector('.peek'),pimg=peek.querySelector('img'),ptx=peek.querySelector('.tx'),x=0,y=0,cx=0,cy=0,raf;
+  if(!matchMedia('(pointer:fine)').matches)return;
+  document.querySelectorAll('[data-peek]').forEach(function(li){
+    li.addEventListener('pointerenter',function(){if(li.dataset.peek==='img'){pimg.src=li.dataset.img;pimg.style.display='block';ptx.textContent=''}else{pimg.style.display='none';ptx.textContent=li.dataset.tx}peek.classList.add('on')});
+    li.addEventListener('pointerleave',function(){peek.classList.remove('on')});
+  });
+  addEventListener('pointermove',function(e){x=e.clientX+24;y=e.clientY-120});
+  (function loop(){cx+=(x-cx)*(motion?.12:1);cy+=(y-cy)*(motion?.12:1);peek.style.transform='translate('+cx+'px,'+cy+'px)';raf=requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>

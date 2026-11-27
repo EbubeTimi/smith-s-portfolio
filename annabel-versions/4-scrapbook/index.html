@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annabel's scrapbook</title>
+<meta name="description" content="Annabel, social media manager and model in Lagos.">
+<meta name="theme-color" content="#D7EAC2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{--pist:#D7EAC2;--pist-2:#C6DFAC;--grape:#A8431A;--grape-2:#C25A28;--ink:#1F1A24;--ink-2:#463F4D;--paper:#FFFDF8;--note:#FFF6E6;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--pist);background-image:radial-gradient(rgba(31,26,36,.13) 1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font-family:"Work Sans",system-ui,sans-serif;font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--grape);color:#fff}
+:focus-visible{outline:2px dashed var(--grape);outline-offset:4px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.mk{font-family:"Permanent Marker",cursive;font-weight:400;color:var(--grape);line-height:1}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:1.2rem}
+.top .mk{font-size:1.8rem}
+.top nav{display:flex;gap:1.3rem;font-weight:600}
+.top nav a{text-decoration:none;background:linear-gradient(var(--grape),var(--grape)) no-repeat 0 100%/0 2px;transition:background-size .35s var(--ease)}
+.top nav a:hover{background-size:100% 2px}
+
+/* desk */
+.desk{position:relative;min-height:min(100svh,860px);padding-block:2rem 4rem}
+.title{position:relative;z-index:5;max-width:40rem}
+.title h1{font-size:clamp(4rem,13vw,10rem);transform:rotate(-4deg);transform-origin:left bottom}
+.title p{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:500;max-width:28ch;margin-top:1.8rem;line-height:1.4}
+.title p mark{background:linear-gradient(transparent 55%,rgba(194,90,40,.32) 55%);color:inherit}
+.scribble{position:absolute;left:-.5rem;bottom:-1.2rem;width:min(78%,30rem);height:1.4rem;overflow:visible}
+.scribble path,.arrow path{fill:none;stroke:var(--grape);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:0}
+.motion .scribble path{stroke-dashoffset:900;transition:stroke-dashoffset 1.4s var(--ease) .6s}
+.motion.ready .scribble path{stroke-dashoffset:0}
+.board{position:absolute;inset:0;z-index:4;pointer-events:none}
+.pol{position:absolute;width:clamp(170px,19vw,250px);background:var(--paper);padding:.7rem .7rem 2.6rem;box-shadow:0 2px 3px rgba(0,0,0,.08),0 18px 30px -16px rgba(31,26,36,.45);rotate:var(--r);cursor:grab;pointer-events:auto;touch-action:none;transition:box-shadow .3s,scale .3s var(--ease)}
+.pol:active{cursor:grabbing}
+.pol.lift{scale:1.05;box-shadow:0 4px 6px rgba(0,0,0,.1),0 34px 44px -20px rgba(31,26,36,.55);z-index:20}
+.pol img{aspect-ratio:1;object-fit:cover;pointer-events:none;user-select:none}
+.pol figcaption{position:absolute;left:0;right:0;bottom:.55rem;text-align:center;font-family:"Permanent Marker";font-size:1rem;color:var(--ink-2)}
+.tape{position:absolute;top:-.85rem;left:50%;width:5.5rem;height:1.6rem;translate:-50% 0;rotate:-4deg;background:repeating-linear-gradient(45deg,rgba(194,90,40,.5) 0 8px,rgba(194,90,40,.28) 8px 16px);opacity:.9}
+.motion .pol{opacity:0;translate:0 -40px}
+.motion.ready .pol{opacity:1;translate:0 0;transition:opacity .8s var(--ease),translate 1s var(--ease),box-shadow .3s,scale .3s var(--ease);transition-delay:calc(var(--i) * 140ms + 200ms),calc(var(--i) * 140ms + 200ms),0s,0s}
+.drag-tip{position:absolute;z-index:6;font-family:"Permanent Marker";color:var(--grape);font-size:1.2rem;display:flex;align-items:center;gap:.3rem;rotate:-6deg}
+.arrow{width:4rem;height:3rem;overflow:visible}
+
+/* notes */
+.sec{padding-block:clamp(4rem,8vw,7rem)}
+.sec h2{font-size:clamp(2.6rem,6vw,4.8rem);margin-bottom:2.5rem;rotate:-2deg;display:inline-block}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.note{position:relative;background:var(--note);padding:2rem 1.6rem 1.6rem;rotate:var(--r);box-shadow:0 14px 24px -16px rgba(31,26,36,.4);transition:rotate .45s var(--ease),translate .45s var(--ease)}
+.note:hover{rotate:0deg;translate:0 -6px}
+.note::before{content:"";position:absolute;top:-.7rem;left:1.4rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--grape);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.note h3{font-family:"Permanent Marker";font-weight:400;font-size:1.9rem;color:var(--grape);line-height:1}
+.note .k{font-size:.88rem;font-weight:600;color:var(--ink-2);margin-top:.3rem}
+.note p{margin-top:.9rem;font-size:.98rem}
+.note .big{font-family:"Permanent Marker";font-size:3rem;color:var(--ink);margin-top:1rem;line-height:1}
+.note .big+span{font-size:.9rem;color:var(--ink-2)}
+
+/* camera */
+.camera{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.cut{position:relative}
+.cut::before{content:"";position:absolute;inset:8% 4% 0;background:var(--grape);border-radius:48% 52% 40% 60%/55% 45% 55% 45%;rotate:-6deg}
+.motion .cut::before{animation:blob 9s var(--ease) infinite alternate}
+@keyframes blob{to{border-radius:60% 40% 55% 45%/40% 60% 40% 60%;rotate:4deg}}
+.cut img{position:relative;width:min(100%,460px);margin-inline:auto}
+.camera ul{list-style:none;margin-top:1.5rem}
+.camera li{display:flex;gap:.9rem;align-items:flex-start;padding:.75rem 0;border-bottom:2px dashed rgba(168,67,26,.35);font-size:1.1rem}
+.box{flex:none;width:1.4rem;height:1.4rem;border:2.5px solid var(--ink);border-radius:3px;position:relative;margin-top:.15rem}
+.box svg{position:absolute;inset:-.35rem -.25rem auto auto;width:1.8rem;height:1.6rem;overflow:visible}
+.box path{fill:none;stroke:var(--grape);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:0}
+.motion .box path{stroke-dashoffset:40;transition:stroke-dashoffset .5s var(--ease);transition-delay:calc(var(--i) * 160ms)}
+.motion .in .box path{stroke-dashoffset:0}
+.camera li b{display:block}
+.camera li span{font-size:.92rem;color:var(--ink-2)}
+
+/* postcard */
+.postcard{background:var(--paper);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);rotate:-1deg;box-shadow:0 22px 40px -24px rgba(31,26,36,.5);margin-top:1rem}
+.pc-l{padding:clamp(1.5rem,4vw,3rem);border-right:2px solid #E3DCD0}
+.pc-l h2{font-size:clamp(2.2rem,5vw,3.8rem);rotate:0deg;margin-bottom:1rem}
+.pc-l p{color:var(--ink-2);max-width:36ch}
+.pc-r{padding:clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;position:relative}
+.stamp{align-self:flex-end;width:6rem;height:7rem;border:3px dashed var(--grape);display:grid;place-items:center;text-align:center;font-family:"Permanent Marker";color:var(--grape);font-size:1.05rem;line-height:1.1;rotate:5deg}
+.lines a{display:block;padding:.7rem 0;border-bottom:2px solid #E3DCD0;font-family:"Permanent Marker";font-size:clamp(1.1rem,2.4vw,1.6rem);color:var(--ink);text-decoration:none;word-break:break-all;transition:color .25s}
+.lines a:hover{color:var(--grape)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;font-size:.85rem;color:var(--ink-2)}
+
+.motion .rv{opacity:0;translate:0 30px;transition:opacity 1s var(--ease),translate 1s var(--ease)}
+.motion .rv.in{opacity:1;translate:0 0}
+@media (max-width:860px){
+  .top nav{display:none}
+  .desk{min-height:auto}
+  .board{position:relative;height:640px;margin-top:2rem}
+  .drag-tip{display:none}
+  .board{height:min(150vw,640px)}
+  .pol{width:44vw}
+  .notes,.camera,.postcard{grid-template-columns:1fr}
+  .pc-l{border-right:0;border-bottom:2px solid #E3DCD0}
+}
+</style>
+</head>
+<body>
+<header class="wrap top"><span class="mk">Annabel</span><nav aria-label="Sections"><a href="#diary">Brand diary</a><a href="#camera">On camera</a><a href="#write">Write to me</a></nav></header>
+
+<main>
+  <section class="wrap desk" aria-labelledby="nm">
+    <div class="title">
+      <h1 class="mk" id="nm">Hi, I'm Annabel</h1>
+      <svg class="scribble" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12c40-8 80 6 120-2s70-8 110 0 90 6 160-4"/></svg>
+      <p>I run social media for brands, and I <mark>model for them too</mark>. This is my desk.</p>
+    </div>
+    <div class="board" aria-label="Polaroids you can drag around">
+      <figure class="pol" style="--r:-6deg;--i:0;left:52%;top:4%"><span class="tape" aria-hidden="true"></span><img src="../assets/img/annabel-smile.jpg" alt="Annabel smiling on a wooden chair" width="926" height="1280"><figcaption>the good one</figcaption></figure>
+      <figure class="pol" style="--r:5deg;--i:1;left:73%;top:14%"><span class="tape" aria-hidden="true"></span><img src="../assets/img/annabel-profile.jpg" alt="Annabel standing in profile" width="948" height="1280"><figcaption>side profile</figcaption></figure>
+      <figure class="pol" style="--r:3deg;--i:2;left:44%;top:46%"><span class="tape" aria-hidden="true"></span><img src="../assets/img/annabel-floor.jpg" alt="Annabel seated on the studio floor" width="972" height="1280"><figcaption>floor shot</figcaption></figure>
+      <figure class="pol" style="--r:-4deg;--i:3;left:66%;top:52%"><span class="tape" aria-hidden="true"></span><img src="../assets/img/annabel-chair.jpg" alt="Annabel behind a wooden chair" width="912" height="1280"><figcaption>chair, serious</figcaption></figure>
+    </div>
+    <p class="drag-tip" style="left:30%;bottom:12%" aria-hidden="true">move them around<svg class="arrow" viewBox="0 0 60 40"><path d="M4 30C20 34 40 26 52 10M52 10l-10 2M52 10l1 10"/></svg></p>
+  </section>
+
+  <section class="wrap sec" id="diary" aria-labelledby="dy">
+    <h2 class="mk rv" id="dy">Brand diary</h2>
+    <div class="notes">
+      <article class="note rv" style="--r:-2deg"><h3>Kora Skin</h3><p class="k">Skincare · Instagram and TikTok</p><p>Took over a quiet account. Five posts a week to a plan, with routines, reviews and launch teasers.</p><p class="big">31K</p><span>followers, from 4,200 in eight months</span></article>
+      <article class="note rv" style="--r:1.5deg"><h3>Bùkà Lagos</h3><p class="k">Restaurant · Instagram Reels</p><p>A weekly Reel of what's on the pot that day, filmed in the kitchen before service.</p><p class="big">+38%</p><span>reservations booked through Instagram</span></article>
+      <article class="note rv" style="--r:-1deg"><h3>Thread &amp; Tide</h3><p class="k">Fashion label · TikTok</p><p>Try-on videos for every drop with me modelling the pieces.</p><p class="big">2.6M</p><span>views. The restock sold out in three days.</span></article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="camera" aria-labelledby="cm">
+    <div class="camera">
+      <div class="cut rv"><img src="../assets/cut/annabel-smile.webp" alt="Annabel smiling, leaning on a wooden chair" width="926" height="1280" loading="lazy"></div>
+      <div class="rv">
+        <h2 class="mk" id="cm">On camera</h2>
+        <p>Commercial, beauty and lifestyle modelling, plus UGC I film and edit myself.</p>
+        <ul>
+          <li style="--i:0"><span class="box"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 14l8 8L27 3"/></svg></span><div><b>Social media management</b><span>Calendars, captions, posting and monthly reports</span></div></li>
+          <li style="--i:1"><span class="box"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 14l8 8L27 3"/></svg></span><div><b>Short-form video and UGC</b><span>Reels and TikToks, filmed and edited</span></div></li>
+          <li style="--i:2"><span class="box"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 14l8 8L27 3"/></svg></span><div><b>Modelling</b><span>Commercial, beauty and lifestyle. Comp card on request.</span></div></li>
+          <li style="--i:3"><span class="box"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 14l8 8L27 3"/></svg></span><div><b>Brand shoots</b><span>I can plan the shoot and be in it</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="write" aria-labelledby="wr">
+    <div class="postcard rv">
+      <div class="pc-l"><h2 class="mk" id="wr">Write to me</h2><p>Tell me the brand, the date and what you need. I reply within two working days.</p></div>
+      <div class="pc-r"><span class="stamp" aria-hidden="true">Lagos<br>2026</span><div class="lines"><a href="mailto:hello@annabel.cv">hello@annabel.cv</a><a href="https://www.instagram.com/" rel="noopener">Instagram ↗</a></div></div>
+    </div>
+    <div class="foot"><span>© 2026 Annabel · Lagos</span><span>Sample portfolio. Brand names and figures are illustrative.</span></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;setTimeout(function(){root.classList.add('ready')},80);
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  // draggable polaroids
+  var z=10;
+  if(innerWidth<=860){var pos=[['2%','0%'],['50%','5%'],['4%','50%'],['50%','55%']];document.querySelectorAll('.pol').forEach(function(p,i){p.style.left=pos[i][0];p.style.top=pos[i][1]})}
+  document.querySelectorAll('.pol').forEach(function(p){
+    var sx,sy,ox,oy,drag=false,board=p.parentNode;
+    p.addEventListener('pointerdown',function(e){drag=true;p.setPointerCapture(e.pointerId);p.classList.add('lift');p.style.zIndex=++z;sx=e.clientX;sy=e.clientY;ox=p.offsetLeft;oy=p.offsetTop});
+    p.addEventListener('pointermove',function(e){if(!drag)return;var bw=board.clientWidth,bh=board.clientHeight;
+      var x=Math.max(-40,Math.min(bw-p.offsetWidth+40,ox+e.clientX-sx)),y=Math.max(-20,Math.min(bh-p.offsetHeight+20,oy+e.clientY-sy));
+      p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--r',((e.clientX-sx)/30).toFixed(1)+'deg')});
+    p.addEventListener('pointerup',function(){drag=false;p.classList.remove('lift')});
+    p.addEventListener('pointercancel',function(){drag=false;p.classList.remove('lift')});
+  });
+})();
+</script>
+</body>
+</html>

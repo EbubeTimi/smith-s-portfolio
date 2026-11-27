@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annabel · An exhibition</title>
+<meta name="description" content="Annabel, social media manager and model in Lagos.">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{--wall:#FAFAF7;--wall-2:#F0F0EB;--floor:#D9D7CF;--graphite:#262626;--g2:#555552;--g3:#6A6A66;--olive:#5E6236;--olive-2:#83884E;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--wall);color:var(--graphite);font-family:"Public Sans",system-ui,sans-serif;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--olive);color:#fff}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.serif{font-family:"EB Garamond",Georgia,serif}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:clamp(1.2rem,4vw,3rem)}
+.light{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--lx,50%) var(--ly,30%),rgba(255,248,226,.55),transparent 60%)}
+main,header,footer{position:relative;z-index:1}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:1.4rem;border-bottom:1px solid var(--wall-2);font-size:.88rem}
+.top b{font-family:"EB Garamond";font-weight:500;font-size:1.45rem}
+.top nav{display:flex;gap:1.8rem;color:var(--g2)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--olive)}
+
+/* entrance */
+.entrance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(4rem,9vw,8rem)}
+.entrance h1{font-family:"EB Garamond";font-weight:400;font-size:clamp(3.6rem,9vw,8rem);line-height:.92;letter-spacing:-.02em}
+.entrance h1 em{display:block;font-size:.42em;color:var(--olive);margin-top:.6rem;letter-spacing:0}
+.entrance .txt{font-family:"EB Garamond";font-size:clamp(1.2rem,1.8vw,1.45rem);line-height:1.55;max-width:34ch;margin-top:2rem}
+.entrance .dates{display:flex;gap:2rem;margin-top:2rem;font-size:.85rem;color:var(--g2);border-top:1px solid var(--floor);padding-top:1rem}
+.entrance .dates b{display:block;color:var(--graphite);font-weight:600}
+.feature{justify-self:center}
+.motion .entrance .in1{opacity:0;translate:0 18px;transition:opacity 1.4s var(--ease),translate 1.4s var(--ease)}
+.motion.ready .entrance .in1{opacity:1;translate:0 0}
+
+/* frames */
+.frame{position:relative;background:#fff;padding:clamp(1.2rem,2.6vw,2.2rem);border:10px solid #1D1D1B;box-shadow:0 1px 0 rgba(0,0,0,.05),0 30px 50px -28px rgba(0,0,0,.45),0 8px 14px -8px rgba(0,0,0,.18);cursor:zoom-in;transform-origin:50% -40px}
+.frame img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.frame.thin{border-width:3px;border-color:var(--olive)}
+.wire{position:absolute;top:-46px;left:50%;width:46%;height:46px;translate:-50% 0;pointer-events:none}
+.wire path{fill:none;stroke:#8E8D86;stroke-width:1.2}
+.motion .frame.rv{opacity:0;rotate:-2.5deg}
+.motion .frame.rv.in{opacity:1;rotate:0deg;transition:opacity 1.2s var(--ease),rotate 2.2s cubic-bezier(.2,1.6,.4,1)}
+.label{margin-top:1.4rem;max-width:20rem;font-size:.84rem;line-height:1.45;color:var(--g2)}
+.label b{display:block;font-family:"EB Garamond";font-weight:500;font-style:italic;font-size:1.2rem;color:var(--graphite)}
+
+/* rooms */
+.room{padding-block:clamp(4.5rem,9vw,8rem);border-top:1px solid var(--wall-2)}
+.room-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem;align-items:end;margin-bottom:clamp(3rem,6vw,5rem)}
+.room-h h2{font-family:"EB Garamond";font-weight:400;font-size:clamp(2.6rem,6vw,4.8rem);line-height:1}
+.room-h p{font-family:"EB Garamond";font-size:1.25rem;line-height:1.5;color:var(--g2);max-width:44ch}
+.hang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);align-items:start}
+.hang > div:nth-child(2){margin-top:4rem}.hang > div:nth-child(4){margin-top:2rem}
+
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2rem)}
+.case{background:#fff;border:1px solid var(--floor);padding:2rem 1.8rem;transition:box-shadow .5s var(--ease),translate .5s var(--ease)}
+.case:hover{translate:0 -4px;box-shadow:0 24px 40px -28px rgba(0,0,0,.4)}
+.case h3{font-family:"EB Garamond";font-weight:500;font-size:2rem;line-height:1.05}
+.case .m{font-size:.85rem;color:var(--g3);margin-top:.4rem}
+.case p{margin-top:1rem;color:var(--g2);font-size:.96rem}
+.case .fig{font-family:"EB Garamond";font-size:3.4rem;line-height:1;margin-top:1.4rem;color:var(--olive)}
+.case .fig + span{display:block;font-size:.85rem;color:var(--g2)}
+
+.wall-text{columns:2 20rem;column-gap:4rem}
+.wall-text div{break-inside:avoid;padding:1.2rem 0;border-top:1px solid var(--floor)}
+.wall-text b{font-family:"EB Garamond";font-weight:500;font-size:1.5rem;display:block}
+.wall-text span{color:var(--g2);font-size:.95rem}
+
+.desk{background:var(--olive);color:#F6F6EE;padding-block:clamp(4.5rem,9vw,8rem) 2rem}
+.desk h2{font-family:"EB Garamond";font-weight:400;font-size:clamp(2.8rem,8vw,6.5rem);line-height:1}
+.desk p{max-width:42ch;margin-top:1.2rem;color:#E4E6D2}
+.desk .row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.desk a{text-decoration:none;font-weight:600;padding:.9rem 1.4rem;border:1px solid #F6F6EE;transition:background .3s,color .3s}
+.desk a:hover,.desk a.f{background:#F6F6EE;color:var(--olive)}
+.desk a.f:hover{background:transparent;color:#F6F6EE}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:5rem;padding-top:1rem;border-top:1px solid rgba(246,246,238,.35);font-size:.82rem;color:#DCDEC6}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(250,250,247,.97);display:none;align-items:center;justify-content:center;padding:2rem}
+.lb.open{display:flex}
+.lb figure{max-width:min(92vw,720px);text-align:center}
+.lb img{max-height:78svh;width:auto;margin-inline:auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.motion .lb.open img{animation:zoom .6s var(--ease)}
+@keyframes zoom{from{scale:.92;opacity:0}}
+.lb figcaption{margin-top:1rem;font-family:"EB Garamond";font-style:italic;font-size:1.2rem}
+.lb button{position:absolute;top:1.2rem;right:1.2rem;width:2.8rem;height:2.8rem;border:1px solid var(--graphite);background:transparent;cursor:pointer;display:grid;place-items:center}
+.lb button svg{width:1.1rem;height:1.1rem}
+
+.motion .rv{opacity:0;translate:0 24px;transition:opacity 1.2s var(--ease),translate 1.2s var(--ease)}
+.motion .rv.in{opacity:1;translate:0 0}
+@media (max-width:860px){
+  .top nav{display:none}
+  .entrance,.room-h{grid-template-columns:1fr}
+  .hang{grid-template-columns:1fr 1fr}
+  .hang > div:nth-child(2){margin-top:3rem}.hang > div:nth-child(4){margin-top:3rem}
+  .cases{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="light" aria-hidden="true"></div>
+<header class="wrap top"><b>Annabel</b><nav aria-label="Rooms"><a href="#portraits">Portraits</a><a href="#brands">Brand work</a><a href="#services">Services</a><a href="#desk">Enquiries</a></nav></header>
+
+<main>
+  <section class="wrap entrance" aria-labelledby="nm">
+    <div class="in1">
+      <h1 id="nm">Annabel<em>Social media manager and model</em></h1>
+      <p class="txt">Annabel plans and runs social media for beauty, food and fashion brands in Lagos. She also models for them, so the person writing the brief often ends up in the photograph.</p>
+      <div class="dates"><span><b>Based in</b>Lagos</span><span><b>Works with</b>Brands and agencies</span><span><b>Studio series</b>2026</span></div>
+    </div>
+    <div class="feature in1" style="transition-delay:.25s">
+      <div class="frame" data-lb="../assets/img/annabel-chair.jpg" data-cap="Seated, behind the chair, 2026" tabindex="0" role="button" aria-label="Enlarge: seated behind a chair"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 50 0 100 40"/></svg><img src="../assets/img/annabel-chair.jpg" alt="Annabel seated behind a wooden chair" width="912" height="1280" fetchpriority="high"></div>
+      <p class="label"><b>Seated, behind the chair</b>Digital photograph, 2026. White tank, light denim, gold necklace.</p>
+    </div>
+  </section>
+
+  <section class="room" id="portraits" aria-labelledby="r1">
+    <div class="wrap">
+      <div class="room-h rv"><h2 id="r1">Portraits</h2><p>Four frames from one studio session. Commercial, beauty and lifestyle bookings welcome. Comp card on request.</p></div>
+      <div class="hang">
+        <div><div class="frame thin rv" data-lb="../assets/img/annabel-profile.jpg" data-cap="Profile, standing, 2026" tabindex="0" role="button" aria-label="Enlarge: profile, standing"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 50 0 100 40"/></svg><img src="../assets/img/annabel-profile.jpg" alt="Annabel standing in profile" width="948" height="1280" loading="lazy"></div><p class="label"><b>Profile, standing</b>Digital photograph, 2026</p></div>
+        <div><div class="frame rv" data-lb="../assets/img/annabel-smile.jpg" data-cap="Chair, smiling, 2026" tabindex="0" role="button" aria-label="Enlarge: chair, smiling"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 50 0 100 40"/></svg><img src="../assets/img/annabel-smile.jpg" alt="Annabel smiling on a chair" width="926" height="1280" loading="lazy"></div><p class="label"><b>Chair, smiling</b>Digital photograph, 2026</p></div>
+        <div><div class="frame thin rv" data-lb="../assets/img/annabel-floor.jpg" data-cap="On the floor, 2026" tabindex="0" role="button" aria-label="Enlarge: on the floor"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 50 0 100 40"/></svg><img src="../assets/img/annabel-floor.jpg" alt="Annabel seated on the studio floor" width="972" height="1280" loading="lazy"></div><p class="label"><b>On the floor</b>Digital photograph, 2026</p></div>
+        <div><div class="frame rv" data-lb="../assets/img/annabel-chair.jpg" data-cap="Seated, behind the chair, 2026" tabindex="0" role="button" aria-label="Enlarge: seated behind the chair"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 50 0 100 40"/></svg><img src="../assets/img/annabel-chair.jpg" alt="Annabel seated behind a chair" width="912" height="1280" loading="lazy"></div><p class="label"><b>Behind the chair</b>Digital photograph, 2026</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="brands" aria-labelledby="r2">
+    <div class="wrap">
+      <div class="room-h rv"><h2 id="r2">Brand work</h2><p>Accounts she runs from plan to post: the calendar, the captions, the shoot and the monthly report.</p></div>
+      <div class="cases">
+        <article class="case rv"><h3>Kora Skin</h3><p class="m">Skincare · Instagram and TikTok</p><p>A quiet account turned into five planned posts a week: routines, reviews and launch teasers.</p><p class="fig">31K</p><span>followers, from 4,200 in eight months</span></article>
+        <article class="case rv"><h3>Bùkà Lagos</h3><p class="m">Restaurant · Instagram Reels</p><p>A weekly Reel of what's on the pot that day, filmed in the kitchen before service.</p><p class="fig">+38%</p><span>reservations booked through Instagram</span></article>
+        <article class="case rv"><h3>Thread &amp; Tide</h3><p class="m">Fashion label · TikTok</p><p>Try-on videos for every drop, modelled by Annabel. The restock sold out in three days.</p><p class="fig">2.6M</p><span>views on the try-on series</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="services" aria-labelledby="r3">
+    <div class="wrap">
+      <div class="room-h rv"><h2 id="r3">Services</h2><p>Available individually or together.</p></div>
+      <div class="wall-text rv">
+        <div><b>Social media management</b><span>Calendars, captions, posting, community replies and a monthly report.</span></div>
+        <div><b>Content and UGC</b><span>Short-form video and photography, filmed and edited by Annabel.</span></div>
+        <div><b>Modelling</b><span>Commercial, beauty and lifestyle.</span></div>
+        <div><b>Brand shoots</b><span>Planned, styled and fronted by the same person.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk" id="desk" aria-labelledby="r4">
+    <div class="wrap">
+      <h2 id="r4" class="rv">Enquiries</h2>
+      <p class="rv">Send the brand, the date and what you need. Annabel replies within two working days.</p>
+      <div class="row rv"><a class="f" href="mailto:hello@annabel.cv">hello@annabel.cv</a><a href="https://www.instagram.com/" rel="noopener">Instagram ↗</a></div>
+      <div class="foot"><span>© 2026 Annabel · Lagos</span><span>Sample portfolio. Brand names and figures are illustrative.</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Enlarged photograph"><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure><img src="../assets/img/annabel-chair.jpg" alt=""><figcaption></figcaption></figure></div>
+
+<script>
+(function(){
+  var root=document.documentElement,motion=root.classList.contains('motion');setTimeout(function(){root.classList.add('ready')},80);
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  var light=document.querySelector('.light');
+  if(motion&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',function(e){light.style.setProperty('--lx',e.clientX+'px');light.style.setProperty('--ly',e.clientY+'px')});
+  var lb=document.querySelector('.lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),closeB=lb.querySelector('button'),opener=null;
+  function open(f){opener=f;img.src=f.dataset.lb;img.alt=f.querySelector('img').alt;cap.textContent=f.dataset.cap;lb.classList.add('open');closeB.focus()}
+  function close(){lb.classList.remove('open');if(opener)opener.focus()}
+  document.querySelectorAll('[data-lb]').forEach(function(f){f.addEventListener('click',function(){open(f)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}})});
+  closeB.addEventListener('click',close);lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+})();
+</script>
+</body>
+</html>

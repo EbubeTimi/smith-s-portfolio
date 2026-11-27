@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annabel · Lookbook</title>
+<meta name="description" content="Annabel, social media manager and model in Lagos.">
+<meta name="theme-color" content="#ECECE8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{--chalk:#ECECE8;--chalk-2:#DFDFDA;--ink:#0B0B0B;--ink-2:#45453F;--lime:#D5FF3F;--lime-2:#BFEA1F;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--chalk);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(1rem,3.5vw,2.75rem)}
+.u{font-family:"Unbounded",sans-serif}
+
+.top{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:1.1rem;font-weight:700;font-size:.9rem}
+.top .l{display:flex;gap:1.4rem}
+.top .l a{text-decoration:none}
+.top .l a:hover{text-decoration:underline;text-underline-offset:.3em}
+.top .m{font-family:"Unbounded";font-weight:900;font-size:1.1rem;letter-spacing:.04em}
+.top .r{justify-self:end;text-decoration:none;background:var(--ink);color:var(--chalk);padding:.6rem 1.1rem;border-radius:99px;transition:background .25s,color .25s}
+.top .r:hover{background:var(--lime);color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:min(92svh,980px);min-height:600px;overflow:hidden}
+.block{position:absolute;left:50%;bottom:0;width:min(46vw,560px);height:78%;background:var(--lime);translate:-50% 0;transform-origin:bottom}
+.motion .block{transform:scaleY(0);transition:transform 1.3s var(--ease) .1s}
+.motion.ready .block{transform:none}
+.name{position:absolute;inset:auto 0 30%;text-align:center;font-family:"Unbounded";font-weight:900;font-size:clamp(4rem,17.5vw,17rem);line-height:.8;letter-spacing:-.06em;white-space:nowrap;z-index:1}
+.name span{display:inline-block}
+.motion .name span{translate:0 60%;opacity:0;transition:translate 1.2s var(--ease),opacity 1s var(--ease);transition-delay:calc(var(--i) * 60ms + 300ms)}
+.motion.ready .name span{translate:0 0;opacity:1}
+.cut{position:absolute;left:50%;bottom:0;height:96%;translate:-50% 0;z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+.cut img{height:100%;width:auto}
+.motion .cut{opacity:0;translate:-50% 40px;transition:opacity 1.2s var(--ease) .7s,translate 1.4s var(--ease) .7s}
+.motion.ready .cut{opacity:1;translate:-50% 0}
+.corner{position:absolute;z-index:3;font-weight:700;font-size:.92rem;max-width:16rem;line-height:1.4}
+.corner.a{left:clamp(1rem,3.5vw,2.75rem);bottom:2rem}
+.corner.b{right:clamp(1rem,3.5vw,2.75rem);bottom:2rem;text-align:right}
+.corner.b b{display:block;font-family:"Unbounded";font-weight:800;font-size:1.4rem}
+
+/* looks */
+.looks{padding-block:clamp(4rem,8vw,7rem)}
+.row-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.row-h h2{font-family:"Unbounded";font-weight:800;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.04em;line-height:.95}
+.row-h p{max-width:36ch;color:var(--ink-2)}
+.ctrl{display:flex;gap:.5rem}
+.ctrl button{width:3rem;height:3rem;border-radius:50%;border:1.5px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.ctrl button:hover{background:var(--lime)}
+.ctrl svg{width:1.1rem;height:1.1rem}
+.rail{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:clamp(1rem,3.5vw,2.75rem);cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.look{flex:0 0 min(78vw,420px);scroll-snap-align:start;user-select:none}
+.look .ph{aspect-ratio:3/4;overflow:hidden;background:var(--chalk-2)}
+.look img{width:100%;height:100%;object-fit:cover;transition:scale 1s var(--ease);pointer-events:none}
+.look:hover img{scale:1.04}
+.look .cap{display:flex;justify-content:space-between;gap:1rem;padding-top:.8rem;font-size:.92rem}
+.look .cap b{font-family:"Unbounded";font-weight:600;font-size:.88rem}
+.look .cap span{color:var(--ink-2)}
+.look.note{display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:var(--chalk);padding:1.6rem}
+.look.note p{font-family:"Unbounded";font-weight:600;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.15;letter-spacing:-.02em}
+.look.note ul{list-style:none;font-size:.95rem;color:#C9C9C2}
+.look.note li{padding:.5rem 0;border-top:1px solid #333}
+.look.note li b{color:var(--lime)}
+
+/* work */
+.work{padding-block:clamp(4rem,8vw,7rem);border-top:1.5px solid var(--ink)}
+.brands{border-top:1.5px solid var(--ink)}
+.brand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);gap:2rem;align-items:center;padding:1.8rem 0;border-bottom:1.5px solid var(--ink);position:relative;isolation:isolate}
+.brand::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.brand:hover::before{transform:none}
+.brand h3{font-family:"Unbounded";font-weight:800;font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.04em;line-height:1}
+.brand h3 small{display:block;font-family:"Manrope";font-weight:500;font-size:.88rem;letter-spacing:0;color:var(--ink-2);margin-top:.4rem}
+.brand p{color:var(--ink-2)}
+.brand .big{text-align:right}
+.brand .big b{display:block;font-family:"Unbounded";font-weight:900;font-size:clamp(2.2rem,4.4vw,3.6rem);letter-spacing:-.05em;line-height:1}
+.brand .big span{font-size:.88rem;color:var(--ink-2)}
+
+/* services band */
+.band{background:var(--lime);padding-block:clamp(4rem,8vw,7rem)}
+.band h2{font-family:"Unbounded";font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em;margin-bottom:2rem}
+.svc{list-style:none}
+.svc li{font-family:"Unbounded";font-weight:600;font-size:clamp(1.6rem,4.6vw,4rem);letter-spacing:-.05em;line-height:1.08;padding:.35rem 0;border-bottom:1.5px solid var(--ink);transition:padding-left .45s var(--ease),color .3s}
+.svc li:hover{padding-left:1.25rem}
+
+/* contact */
+.contact{padding-block:clamp(5rem,10vw,9rem) 2rem;text-align:center}
+.contact h2{font-family:"Unbounded";font-weight:900;font-size:clamp(2.6rem,9vw,8.5rem);letter-spacing:-.06em;line-height:.9}
+.contact p{max-width:40ch;margin:1.5rem auto 0;color:var(--ink-2)}
+.mail{display:inline-block;margin-top:2rem;background:var(--ink);color:var(--chalk);text-decoration:none;font-weight:700;font-size:clamp(1rem,2.4vw,1.4rem);padding:1.1rem 1.8rem;border-radius:99px;transition:background .3s,color .3s,scale .4s var(--ease)}
+.mail:hover{background:var(--lime);color:var(--ink);scale:1.04}
+.ig{display:block;margin-top:1rem;font-weight:700}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:5rem;padding-top:1rem;border-top:1.5px solid var(--ink);font-size:.85rem;color:var(--ink-2);text-align:left}
+
+.motion .rv{opacity:0;translate:0 30px;transition:opacity 1s var(--ease),translate 1s var(--ease)}
+.motion .rv.in{opacity:1;translate:0 0}
+@media (max-width:820px){
+  .top{grid-template-columns:1fr auto}.top .l{display:none}
+  .hero{height:86svh;min-height:520px}
+  .block{width:78vw}
+  .name{bottom:42%}
+  .corner{font-size:.82rem;max-width:11rem}
+  .corner.b b{font-size:1.1rem}
+  .brand{grid-template-columns:1fr;gap:.6rem}
+  .brand .big{text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="wrap top"><nav class="l" aria-label="Sections"><a href="#looks">Looks</a><a href="#work">Work</a><a href="#services">Services</a></nav><span class="m">ANNABEL</span><a class="r" href="#contact">Book</a></header>
+
+<main>
+  <section class="hero" aria-labelledby="nm">
+    <h1 class="name" id="nm" aria-label="Annabel"><span style="--i:0">A</span><span style="--i:1">N</span><span style="--i:2">N</span><span style="--i:3">A</span><span style="--i:4">B</span><span style="--i:5">E</span><span style="--i:6">L</span></h1>
+    <div class="block" aria-hidden="true"></div>
+    <figure class="cut"><img src="../assets/cut/annabel-profile.webp" alt="Annabel standing in profile in a white tank and light denim" width="481" height="1065" fetchpriority="high"></figure>
+    <p class="corner a">Social media manager and model, based in Lagos.</p>
+    <p class="corner b"><b>Book me</b>for brand social, shoots and UGC</p>
+  </section>
+
+  <section class="looks" id="looks" aria-labelledby="lk">
+    <div class="wrap row-h">
+      <h2 id="lk">Looks</h2>
+      <p>One studio session, four frames. White tank, light denim, gold hoops.</p>
+      <div class="ctrl"><button type="button" data-dir="-1" aria-label="Previous look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Looks, scroll sideways">
+      <figure class="look"><div class="ph"><img src="../assets/img/annabel-smile.jpg" alt="Annabel smiling on a wooden chair" width="926" height="1280" loading="lazy"></div><figcaption class="cap"><b>Look 1</b><span>Chair, smiling</span></figcaption></figure>
+      <figure class="look"><div class="ph"><img src="../assets/img/annabel-floor.jpg" alt="Annabel seated on the studio floor" width="972" height="1280" loading="lazy"></div><figcaption class="cap"><b>Look 2</b><span>Floor, relaxed</span></figcaption></figure>
+      <div class="look note"><p>Commercial, beauty, lifestyle and UGC.</p><ul><li><b>On set</b> for campaigns and product shoots</li><li><b>At home</b> for UGC I film and edit myself</li><li><b>Comp card</b> on request</li></ul></div>
+      <figure class="look"><div class="ph"><img src="../assets/img/annabel-chair.jpg" alt="Annabel seated behind a wooden chair" width="912" height="1280" loading="lazy"></div><figcaption class="cap"><b>Look 3</b><span>Chair, direct</span></figcaption></figure>
+      <figure class="look"><div class="ph"><img src="../assets/img/annabel-profile.jpg" alt="Annabel standing in profile" width="948" height="1280" loading="lazy"></div><figcaption class="cap"><b>Look 4</b><span>Profile, standing</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="work wrap" id="work" aria-labelledby="wk">
+    <div class="row-h rv"><h2 id="wk">Brand work</h2><p>I plan the calendar, write the captions, shoot the content and report the numbers.</p></div>
+    <div class="brands">
+      <article class="brand rv"><h3>Kora Skin<small>Skincare · Instagram, TikTok</small></h3><p>Took over a quiet account and posted to a plan five days a week: routines, reviews and launch teasers.</p><p class="big"><b>31K</b><span>followers, from 4,200 in eight months</span></p></article>
+      <article class="brand rv"><h3>Bùkà Lagos<small>Restaurant · Reels</small></h3><p>A weekly Reel of what's on the pot that day, filmed in the kitchen before service.</p><p class="big"><b>+38%</b><span>reservations booked through Instagram</span></p></article>
+      <article class="brand rv"><h3>Thread &amp; Tide<small>Fashion label · TikTok</small></h3><p>Try-on videos for every drop, modelled by me. The restock sold out in three days.</p><p class="big"><b>2.6M</b><span>views on the try-on series</span></p></article>
+    </div>
+  </section>
+
+  <section class="band" id="services" aria-labelledby="sv">
+    <div class="wrap">
+      <h2 id="sv">Hire me for</h2>
+      <ul class="svc"><li>Social media management</li><li>Content calendars and captions</li><li>Short-form video and UGC</li><li>Commercial and beauty modelling</li><li>Brand shoots</li></ul>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact" aria-labelledby="ct">
+    <h2 id="ct" class="rv">Let's make<br>something</h2>
+    <p class="rv">Tell me the brand, the date and what you need. I reply within two working days.</p>
+    <a class="mail" href="mailto:hello@annabel.cv">hello@annabel.cv</a>
+    <a class="ig" href="https://www.instagram.com/" rel="noopener">Instagram ↗</a>
+    <div class="foot"><span>© 2026 Annabel · Lagos</span><span>Sample portfolio. Brand names and figures are illustrative.</span></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;setTimeout(function(){root.classList.add('ready')},80);
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  var rail=document.querySelector('.rail');
+  document.querySelectorAll('.ctrl button').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:+b.dataset.dir*rail.clientWidth*.6,behavior:'smooth'})})});
+  var down=false,sx=0,sl=0;
+  rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
+  addEventListener('pointerup',function(){down=false;rail.classList.remove('drag')});
+  addEventListener('pointermove',function(e){if(down)rail.scrollLeft=sl-(e.clientX-sx)});
+})();
+</script>
+</body>
+</html>
