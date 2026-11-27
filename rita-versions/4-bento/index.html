@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rita Chukwuekezie · Client Relations, Abuja</title>
+<meta name="description" content="Chinenye Rita Chukwuekezie, client relationship officer in Abuja.">
+<meta name="theme-color" content="#E9ECF1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{
+  --bg:#E9ECF1;--ink:#1C1B22;--ink-2:#46444F;--ink-3:#5C5A66;
+  --lilac:#DCD3F5;--sage:#D2E4D0;--butter:#F7E7A6;--sky:#CFE3F2;--peach:#F7D7C6;--white:#FBFBFD;
+  --r:26px;--gap:14px;--ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,sans-serif;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;padding:clamp(12px,2.5vw,32px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--butter)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.top{max-width:1240px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;padding:.4rem .6rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:2rem;height:2rem;border-radius:10px;background:var(--ink);color:var(--butter);display:grid;place-items:center;font-style:normal;font-size:.85rem}
+.top nav{display:flex;gap:.4rem}
+.top nav a{text-decoration:none;font-weight:600;font-size:.9rem;padding:.5rem .9rem;border-radius:99px;background:var(--white);transition:background .25s,transform .25s var(--ease)}
+.top nav a:hover{background:var(--ink);color:var(--white);transform:translateY(-1px)}
+
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:var(--gap)}
+.tile{position:relative;border-radius:var(--r);padding:1.6rem;overflow:hidden;background:var(--white);isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .4s}
+.tile:hover::after{opacity:1}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(28,27,34,.45)}
+.motion .tile{opacity:0;scale:.94;transition:opacity .8s var(--ease),scale .8s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.motion.ready .tile{opacity:1;scale:1}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.lbl{font-size:.8rem;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:.45rem}
+.lbl svg{width:1rem;height:1rem}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.05}
+
+.t-photo{padding:0;background:#c9b7a8}
+.t-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.t-photo:hover img{transform:scale(1.09)}
+.t-photo .chip{position:absolute;left:1rem;bottom:1rem;background:var(--white);border-radius:99px;padding:.55rem 1rem .55rem .6rem;display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.92rem;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.t-photo .chip i{width:.65rem;height:.65rem;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.2)}
+.motion .t-photo .chip i{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(46,158,91,0)}}
+
+.t-hello{background:var(--lilac);display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.t-hello h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:800}
+.t-hello h1 span{display:block;color:#5B47A8}
+.t-hello p{font-size:1.08rem;color:var(--ink-2);max-width:40ch}
+
+.t-clock{background:var(--butter);display:flex;flex-direction:column;justify-content:space-between}
+.digits{font-size:clamp(2.8rem,5vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.digits .c{display:inline-block;width:.35em;text-align:center}
+.motion .digits .c{animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.t-clock .st{font-weight:600;font-size:.95rem}
+
+.t-cv{background:var(--ink);color:var(--white);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between}
+.t-cv .lbl{color:#B9B7C4}
+.t-cv b{font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+.arrow{width:3rem;height:3rem;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;align-self:flex-end;transition:transform .5s var(--ease)}
+.arrow svg{width:1.3rem;height:1.3rem}
+.t-cv:hover .arrow{transform:rotate(-45deg) scale(1.1)}
+
+.job{display:flex;flex-direction:column;gap:.7rem}
+.job h2{font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:700}
+.job .org{font-weight:600;font-size:.92rem}
+.job p{color:var(--ink-2);font-size:.95rem}
+.job .yr{position:absolute;right:1.2rem;bottom:.6rem;z-index:-1;font-size:3.6rem;font-weight:800;letter-spacing:-.05em;color:rgba(28,27,34,.08);line-height:1}
+.t-now{background:var(--sage)}
+.t-nimet{background:var(--sky)}
+.t-crown{background:var(--peach)}
+.now-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:.4rem;background:var(--ink);color:var(--white);font-size:.75rem;font-weight:700;padding:.3rem .65rem;border-radius:99px}
+
+.t-path ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:1.4rem;position:relative}
+.t-path ol::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:2px;background:var(--ink);transform-origin:left}
+.motion .t-path ol::before{transform:scaleX(0);transition:transform 1.4s var(--ease) .8s}
+.motion.ready .t-path ol::before{transform:none}
+.t-path li{position:relative;padding-top:1.6rem;font-size:.85rem;color:var(--ink-2);padding-right:.5rem}
+.t-path li::before{content:"";position:absolute;top:0;left:0;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--white);border:2px solid var(--ink)}
+.t-path li.on::before{background:#5B47A8;border-color:#5B47A8}
+.t-path li b{display:block;font-size:1.25rem;color:var(--ink);letter-spacing:-.02em}
+
+.t-skills{background:var(--lilac)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.chips span{background:var(--white);border-radius:99px;padding:.45rem .85rem;font-size:.88rem;font-weight:500;transition:background .25s,color .25s,transform .3s var(--ease)}
+.chips span:hover{background:var(--ink);color:var(--white);transform:translateY(-2px)}
+.chips span.k{background:var(--ink);color:var(--white)}
+
+.t-office{padding:0}
+.t-office img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.t-edu{background:var(--butter);display:flex;flex-direction:column;justify-content:space-between}
+.t-edu b{font-size:1.35rem;letter-spacing:-.02em;line-height:1.15;display:block}
+.t-edu p{font-size:.9rem;color:var(--ink-2)}
+
+.t-contact{background:var(--ink);color:var(--white);display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.t-contact h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800}
+.t-contact .lbl{color:#B9B7C4}
+.mail{display:inline-flex;align-items:center;gap:.6rem;align-self:flex-start;max-width:100%;background:var(--white);color:var(--ink);text-decoration:none;font-weight:700;padding:.85rem 1.2rem;border-radius:99px;font-size:clamp(.85rem,1.6vw,1rem);word-break:break-all;transition:background .25s,transform .3s var(--ease)}
+.mail:hover{background:var(--butter);transform:translateY(-2px)}
+.foot{max-width:1240px;margin:14px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.82rem;color:var(--ink-3);padding:.4rem .6rem}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.h2{grid-row:span 2}}
+@media (max-width:620px){
+  .top nav{display:none}
+  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,auto)}
+  .w2,.t-hello,.t-now,.t-path,.t-skills,.t-contact,.t-nimet,.t-crown{grid-column:span 2}
+  .t-photo{grid-column:span 2;aspect-ratio:4/4.3}
+  .t-path ol{grid-template-columns:1fr;gap:.9rem}
+  .t-path ol::before{left:.5rem;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:top}
+  .t-path li{padding:0 0 0 2rem}
+  .t-path li::before{top:.2rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><i>RC</i>Rita Chukwuekezie</a>
+  <nav aria-label="Links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main class="grid">
+  <figure class="tile t-photo w2 h2">
+    <img src="../assets/img/rita-portrait.jpg" alt="Portrait of Rita Chukwuekezie in a black top and gold hoop earrings" width="900" height="966" fetchpriority="high">
+    <figcaption class="chip"><i></i>Based in Abuja</figcaption>
+  </figure>
+
+  <section class="tile t-hello w2" aria-labelledby="hi">
+    <p class="lbl">Client Relationship Officer</p>
+    <h1 id="hi">Hi, I'm Rita<span>Chukwuekezie.</span></h1>
+    <p>I look after clients at FIPHS Infrastructure in Abuja and make sure what they ask for reaches the right team inside the company.</p>
+  </section>
+
+  <section class="tile t-clock" aria-label="Abuja time">
+    <p class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Abuja, right now</p>
+    <p class="digits" id="digits">09<span class="c">:</span>00</p>
+    <p class="st" id="st">At her desk</p>
+  </section>
+
+  <a class="tile t-cv" href="../assets/rita-chukwuekezie-cv.pdf" download>
+    <span class="lbl">One page, PDF</span>
+    <b>Download<br>my CV</b>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14m0 0-6-6m6 6 6-6"/></svg></span>
+  </a>
+
+  <article class="tile t-now w2 job" id="work">
+    <span class="yr" aria-hidden="true">2026</span>
+    <span class="now-tag">Current role</span>
+    <h2>Client Relationship Officer</h2>
+    <p class="org">FIPHS Infrastructure Limited · Abuja · Nov 2026 to now</p>
+    <p>I manage day-to-day contact with the company's clients and pass their requests to the right department, then keep them informed until it's done. I also handle client documentation and write the reports and updates senior management uses.</p>
+  </article>
+
+  <article class="tile t-nimet job">
+    <span class="yr" aria-hidden="true">2025</span>
+    <p class="lbl">NYSC · Nov 2025 to Nov 2026</p>
+    <h2>Climate services</h2>
+    <p class="org">NiMet, Abuja</p>
+    <p>Checked weather and climate data for early warning systems and wrote climate bulletins and executive summaries.</p>
+  </article>
+
+  <article class="tile t-crown job">
+    <span class="yr" aria-hidden="true">2023</span>
+    <p class="lbl">Industrial training · May to Nov 2023</p>
+    <h2>Quality assurance</h2>
+    <p class="org">Crown Flour Mills, Apapa</p>
+    <p>Ran lab tests on food products and wrote analytical reports against specification, following SOPs and PPE rules.</p>
+  </article>
+
+  <section class="tile t-path w2" aria-labelledby="path-t">
+    <p class="lbl" id="path-t">How I got here</p>
+    <ol>
+      <li><b>2020</b>Started B.Sc. Microbiology, COOU</li>
+      <li><b>2023</b>QA training, Crown Flour Mills</li>
+      <li><b>2024</b>Graduated</li>
+      <li><b>2025</b>NYSC at NiMet</li>
+      <li class="on"><b>2026</b>FIPHS Infrastructure</li>
+    </ol>
+  </section>
+
+  <section class="tile t-skills w2" id="skills" aria-labelledby="sk">
+    <p class="lbl" id="sk">What I'm good at</p>
+    <div class="chips">
+      <span class="k">Client relationship management</span><span class="k">Stakeholder communication</span><span>Client retention</span><span>Customer engagement</span><span>Account servicing</span><span>Process coordination</span><span>Documentation and archiving</span><span>Reporting</span><span>Data verification</span><span>Record management</span><span>Quality assurance</span><span>SOP adherence</span><span>Regulatory compliance</span><span>Excel</span><span>Word</span><span>PowerPoint</span>
+    </div>
+  </section>
+
+  <figure class="tile t-office">
+    <img src="../assets/img/rita-office.jpg" alt="Rita at her desk in a white shirt and houndstooth pinafore" width="800" height="1000" loading="lazy">
+  </figure>
+
+  <section class="tile t-edu" aria-label="Education">
+    <p class="lbl">Education</p>
+    <div><b>B.Sc. Microbiology</b><p>Chukwuemeka Odumegwu Ojukwu University · 2020 to 2024 · Second Class Honours (Lower Division)</p></div>
+    <p>NYSC Certificate of National Service, 2026</p>
+  </section>
+
+  <section class="tile t-contact w2" id="contact" aria-labelledby="ct">
+    <p class="lbl">Say hello</p>
+    <h2 id="ct">Email is the best way to reach me.</h2>
+    <a class="mail" href="mailto:chinenyechukwuekezie8@gmail.com">chinenyechukwuekezie8@gmail.com</a>
+  </section>
+</main>
+<footer class="foot"><span>© 2026 Chinenye Rita Chukwuekezie · Abuja</span><span>Photos: Rita's own</span></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  [].forEach.call(document.querySelectorAll('.tile'),function(t,i){
+    t.style.setProperty('--i',i);
+    t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  });
+  var d=document.getElementById('digits'),st=document.getElementById('st');
+  function pad(n){return(n<10?'0':'')+n}
+  function tick(){var n=new Date(Date.now()+3600000),h=n.getUTCHours(),m=n.getUTCMinutes(),w=n.getUTCDay(),mins=h*60+m,work=w>0&&w<6&&mins>=540&&mins<1050;
+    d.innerHTML=pad(h)+'<span class="c">:</span>'+pad(m);
+    st.textContent=work?(mins>=780&&mins<840?'At lunch':'At her desk'):(w===0||w===6||(w===5&&mins>=1050)?'Weekend, back Monday':'Off the clock');}
+  tick();setInterval(tick,20000);
+  requestAnimationFrame(function(){setTimeout(function(){root.classList.add('ready')},60)});
+})();
+</script>
+</body>
+</html>

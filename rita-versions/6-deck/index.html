@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rita Chukwuekezie · in seven slides</title>
+<meta name="description" content="Chinenye Rita Chukwuekezie, client relationship officer in Abuja, in seven slides.">
+<meta name="theme-color" content="#4B2142">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{
+  --plum:#4B2142;--pink:#F5D3CF;--teal:#0E5F63;--tang:#F06A3A;--bone:#F1EFEA;--ink:#22141F;--mint:#CDEBE2;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:"Sora",system-ui,sans-serif;color:var(--ink);background:var(--plum);-webkit-font-smoothing:antialiased;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--tang);color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.slide{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:6rem clamp(1.25rem,6vw,6rem) 5rem;overflow:hidden}
+.in-wrap{width:100%;max-width:1200px;margin-inline:auto}
+.s1,.s7{background:var(--plum);color:var(--pink)}
+.s2{background:var(--pink);color:var(--plum)}
+.s3{background:var(--teal);color:var(--mint)}
+.s4{background:var(--bone);color:var(--ink)}
+.s5{background:var(--tang);color:var(--ink)}
+.s6{background:var(--mint);color:var(--teal)}
+
+/* chrome */
+.hud{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.25rem clamp(1.25rem,4vw,2.5rem);pointer-events:none;mix-blend-mode:difference;color:#fff;font-weight:600;font-size:.85rem}
+.hud a{pointer-events:auto;text-decoration:none}
+.count{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.count b{display:inline-block;min-width:1.4em;text-align:right}
+.pips{position:fixed;right:clamp(.8rem,2vw,1.6rem);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:.55rem;mix-blend-mode:difference}
+.pips a{width:.55rem;height:.55rem;border-radius:99px;background:#fff;opacity:.45;transition:height .5s var(--ease),opacity .3s}
+.pips a.on{height:1.8rem;opacity:1}
+.hint{position:absolute;bottom:1.6rem;left:50%;translate:-50% 0;font-size:.8rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:.8}
+.hint i{width:1px;height:2.2rem;background:currentColor;transform-origin:top}
+.motion .hint i{animation:drop 2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* staged entrance per slide */
+.motion .st{opacity:0;translate:0 40px;transition:opacity .9s var(--ease),translate 1s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.motion .slide.on .st{opacity:1;translate:0 0}
+
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.92}
+.lbl{font-size:.85rem;font-weight:600;letter-spacing:.04em;opacity:.85;margin-bottom:1.25rem}
+
+/* 1 cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.cover h1{font-size:clamp(3.4rem,9vw,8.5rem)}
+.cover h1 span{display:block;font-weight:300;font-size:.62em;letter-spacing:-.03em;margin-top:.1em}
+.cover p{margin-top:2rem;font-size:1.1rem;max-width:32ch;color:#E9C3BF}
+.arch{border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:3/4;max-height:76svh;background:#6a3a5e;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.motion .arch{clip-path:inset(100% 0 0 0 round 999px 999px 24px 24px);transition:clip-path 1.4s var(--ease) .2s}
+.motion .slide.on .arch{clip-path:inset(0 0 0 0 round 999px 999px 24px 24px)}
+
+/* 2 statement */
+.statement{font-size:clamp(2rem,5.2vw,4.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.05;max-width:20ch}
+.statement em{font-style:normal;background:var(--plum);color:var(--pink);padding:0 .15em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* 3 current */
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+.role h2{font-size:clamp(2.6rem,6vw,5.4rem)}
+.role .org{margin-top:1.4rem;font-weight:600;font-size:1.05rem;color:#fff}
+.role p{color:#BFE3D8;max-width:48ch}
+.role p+p{margin-top:1rem}
+.badge-now{display:inline-flex;align-items:center;gap:.5rem;background:var(--mint);color:var(--teal);font-weight:700;font-size:.8rem;padding:.4rem .8rem;border-radius:99px;margin-bottom:1.5rem}
+.badge-now i{width:.5rem;height:.5rem;border-radius:50%;background:var(--teal)}
+.motion .badge-now i{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* 4 before */
+.before h2{font-size:clamp(2.4rem,5.4vw,4.6rem);margin-bottom:2.5rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.card{background:#fff;border-radius:24px;padding:2rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 26px 44px -26px rgba(34,20,31,.45)}
+.card .yr{font-size:3rem;font-weight:800;letter-spacing:-.05em;color:var(--tang);line-height:1}
+.card h3{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;margin-top:.8rem;line-height:1.2}
+.card .org{font-size:.9rem;font-weight:600;margin:.4rem 0 1rem;color:#5b4a56}
+.card p{color:#4a3c46;font-size:.97rem}
+
+/* 5 path */
+.path{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.path h2{font-size:clamp(2.4rem,5.4vw,4.6rem);margin-bottom:2.25rem}
+.path ol{list-style:none}
+.path li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:.95rem 0;border-top:2px solid var(--ink);align-items:baseline}
+.path li b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em}
+.path li span{font-weight:500}
+.path li.now{background:var(--ink);color:var(--tang);border-radius:14px;padding-inline:1rem;margin-inline:-1rem;border-top-color:transparent}
+.path .arch{background:#c4512a;aspect-ratio:4/5}
+.path .arch img{object-position:50% 35%}
+
+/* 6 skills */
+.skills h2{font-size:clamp(2.4rem,5.4vw,4.6rem);margin-bottom:2.5rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.cols h3{font-size:1rem;font-weight:700;padding-bottom:.7rem;border-bottom:2px solid var(--teal);margin-bottom:.4rem}
+.cols ul{list-style:none}
+.cols li{padding:.55rem 0;border-bottom:1px solid rgba(14,95,99,.25);font-size:1.02rem;transition:padding-left .35s var(--ease)}
+.cols li:hover{padding-left:.5rem}
+
+/* 7 contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(3rem,9vw,8rem)}
+.contact p{margin:1.5rem auto 0;max-width:40ch;color:#E9C3BF}
+.mail{display:inline-block;margin-top:2.2rem;background:var(--pink);color:var(--plum);text-decoration:none;font-weight:700;font-size:clamp(.95rem,2.2vw,1.35rem);padding:1rem 1.6rem;border-radius:99px;word-break:break-all;transition:transform .4s var(--ease),background .3s}
+.mail:hover{transform:scale(1.04);background:#fff}
+.dl{display:inline-block;margin-top:1rem;font-weight:600;text-underline-offset:.3em}
+.contact small{display:block;margin-top:3.5rem;font-size:.8rem;color:#C9A3A6}
+
+@media (max-width:860px){
+  html{scroll-snap-type:y proximity}
+  .slide{padding:5rem 1.25rem 4rem}
+  .cover,.role,.path{grid-template-columns:1fr}
+  .cover .arch{max-height:52svh;width:70%;justify-self:start}
+  .cards,.cols{grid-template-columns:1fr}
+  .path .arch{display:none}
+  .pips{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hud"><a href="#s1">Rita Chukwuekezie</a><span class="count" aria-live="polite"><b id="cur">01</b> / 07</span></div>
+<nav class="pips" aria-label="Slides">
+  <a href="#s1" aria-label="Slide 1" class="on"></a><a href="#s2" aria-label="Slide 2"></a><a href="#s3" aria-label="Slide 3"></a><a href="#s4" aria-label="Slide 4"></a><a href="#s5" aria-label="Slide 5"></a><a href="#s6" aria-label="Slide 6"></a><a href="#s7" aria-label="Slide 7"></a>
+</nav>
+
+<main>
+  <section class="slide s1" id="s1" aria-labelledby="t1">
+    <div class="in-wrap cover">
+      <div>
+        <p class="lbl st" style="--d:100">Client Relationship Officer · Abuja</p>
+        <h1 id="t1" class="st" style="--d:200">Rita<span>Chukwuekezie</span></h1>
+        <p class="st" style="--d:400">I look after clients at FIPHS Infrastructure and make sure what they ask for reaches the right team.</p>
+      </div>
+      <div class="arch"><img src="../assets/img/rita-portrait.jpg" alt="Portrait of Rita Chukwuekezie in a black top and gold hoop earrings" width="900" height="966" fetchpriority="high"></div>
+    </div>
+    <div class="hint" aria-hidden="true">Scroll<i></i></div>
+  </section>
+
+  <section class="slide s2" id="s2" aria-label="What I do">
+    <div class="in-wrap">
+      <p class="lbl st" style="--d:50">What I do</p>
+      <p class="statement st" style="--d:150">Every client request reaches <em>the right desk</em>, and every client <em>hears back</em>.</p>
+    </div>
+  </section>
+
+  <section class="slide s3" id="s3" aria-labelledby="t3">
+    <div class="in-wrap role">
+      <div>
+        <span class="badge-now st" style="--d:50"><i></i>Current role · Nov 2026 to now</span>
+        <h2 id="t3" class="st" style="--d:150">Client Relationship Officer</h2>
+        <p class="org st" style="--d:250">FIPHS Infrastructure Limited, Abuja</p>
+      </div>
+      <div class="st" style="--d:350">
+        <p>I manage day-to-day contact with the company's clients: their calls, emails and requests. When a client needs something from another department, I pass it to the right team and keep them informed until it's done.</p>
+        <p>I also handle client documentation and internal admin, and write the structured reports and client updates senior management uses to make decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide s4" id="s4" aria-labelledby="t4">
+    <div class="in-wrap before">
+      <h2 id="t4" class="st">Before that</h2>
+      <div class="cards">
+        <article class="card st" style="--d:150"><p class="yr">2025</p><h3>Climate services, national service</h3><p class="org">NiMet · Abuja · Nov 2025 to Nov 2026</p><p>Helped collect, process and check weather and climate data for early warning systems. Wrote climate reports, bulletins and executive summaries, and kept records to the agency's compliance standards.</p></article>
+        <article class="card st" style="--d:300"><p class="yr">2023</p><h3>Quality assurance lab</h3><p class="org">Crown Flour Mills · Apapa · May to Nov 2023</p><p>Ran lab tests on food products against quality benchmarks and regulations, wrote analytical reports against specification, and followed SOPs and PPE rules.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide s5" id="s5" aria-labelledby="t5">
+    <div class="in-wrap path">
+      <div>
+        <h2 id="t5" class="st">How I got here</h2>
+        <ol>
+          <li class="st" style="--d:100"><b>2020</b><span>Started B.Sc. Microbiology, COOU, Uli</span></li>
+          <li class="st" style="--d:200"><b>2023</b><span>QA training, Crown Flour Mills</span></li>
+          <li class="st" style="--d:300"><b>2024</b><span>Graduated, Second Class Honours (Lower)</span></li>
+          <li class="st" style="--d:400"><b>2025</b><span>National service at NiMet, Abuja</span></li>
+          <li class="now st" style="--d:500"><b>2026</b><span>Client Relationship Officer, FIPHS</span></li>
+        </ol>
+      </div>
+      <div class="arch"><img src="../assets/img/rita-office.jpg" alt="Rita at her desk in a white shirt and houndstooth pinafore" width="800" height="1000" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="slide s6" id="s6" aria-labelledby="t6">
+    <div class="in-wrap skills">
+      <h2 id="t6" class="st">What I bring</h2>
+      <div class="cols">
+        <div class="st" style="--d:100"><h3>Clients</h3><ul><li>Client relationship management</li><li>Stakeholder communication</li><li>Client retention</li><li>Customer engagement</li><li>Account servicing</li></ul></div>
+        <div class="st" style="--d:200"><h3>Operations</h3><ul><li>Process coordination</li><li>Documentation and archiving</li><li>Workflow improvement</li><li>Reporting to management</li></ul></div>
+        <div class="st" style="--d:300"><h3>Data, quality, tools</h3><ul><li>Data verification</li><li>Quality assurance and SOPs</li><li>Regulatory compliance</li><li>Excel, Word, PowerPoint</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide s7" id="s7" aria-labelledby="t7">
+    <div class="in-wrap contact">
+      <h2 id="t7" class="st">Let's talk.</h2>
+      <p class="st" style="--d:150">Email is the best way to reach me. I reply on working days, Monday to Friday.</p>
+      <a class="mail st" style="--d:300" href="mailto:chinenyechukwuekezie8@gmail.com">chinenyechukwuekezie8@gmail.com</a><br>
+      <a class="dl st" style="--d:400" href="../assets/rita-chukwuekezie-cv.pdf" download>Download my CV (PDF)</a>
+      <small>© 2026 Chinenye Rita Chukwuekezie · B.Sc. Microbiology, COOU · Photos: Rita's own</small>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),pips=[].slice.call(document.querySelectorAll('.pips a')),cur=document.getElementById('cur'),idx=0;
+  if(!('IntersectionObserver' in window)){slides.forEach(function(s){s.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=slides.indexOf(e.target);idx=i;e.target.classList.add('on');cur.textContent=(i+1<10?'0':'')+(i+1);pips.forEach(function(p,k){p.classList.toggle('on',k===i)})}})},{threshold:.55});
+  slides.forEach(function(s){io.observe(s)});
+  slides[0].classList.add('on');
+  addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('input,textarea'))return;
+    if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();slides[Math.min(idx+1,slides.length-1)].scrollIntoView({behavior:'smooth'})}
+    if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();slides[Math.max(idx-1,0)].scrollIntoView({behavior:'smooth'})}
+  });
+})();
+</script>
+</body>
+</html>

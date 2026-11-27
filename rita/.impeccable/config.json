@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "rita/index.html"
+        ],
+        "createdAt": "2026-11-27T13:00:00.705Z",
+        "reason": "Claude: user asked for motion graphics; marquee is decorative, aria-hidden, pauses on hover, static under reduced motion"
+      }
+    ]
+  }
+}

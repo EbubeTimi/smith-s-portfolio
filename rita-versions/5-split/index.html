@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rita Chukwuekezie · Client Relationship Officer</title>
+<meta name="description" content="Chinenye Rita Chukwuekezie, client relationship officer in Abuja.">
+<meta name="theme-color" content="#1E3B32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{
+  --forest:#1E3B32;--forest-2:#2B5244;--paper:#F2F5F1;--paper-2:#E3EAE2;--ink:#14231E;--ink-2:#3E4F48;--ink-3:#55665F;
+  --coral:#E26D4F;--coral-deep:#B44A2F;--rule:#C9D4CB;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Anybody",system-ui,sans-serif;font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--coral);color:#fff}
+:focus-visible{outline:2px solid var(--coral-deep);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%)}
+
+/* pinned photo side */
+.side{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--forest);color:var(--paper)}
+.side .ph{position:absolute;inset:0;transition:opacity 1.2s var(--ease)}
+.side .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.08));transition:transform 6s linear}
+.side .ph.b{opacity:0}
+.side.alt .ph.a{opacity:0}.side.alt .ph.b{opacity:1}
+.side .ph.a img{object-position:50% 25%}
+.side .ph.b img{object-position:50% 35%}
+.ready .side .ph img{--s:1}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,30,.55),transparent 30%,transparent 55%,rgba(20,35,30,.85))}
+.side-top,.side-bot{position:absolute;left:clamp(1.25rem,3vw,2.5rem);right:clamp(1.25rem,3vw,2.5rem);z-index:2}
+.side-top{top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:600}
+.side-top .mk{font-weight:800;font-stretch:125%;letter-spacing:.02em}
+.side-bot{bottom:1.75rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;font-size:.9rem}
+.side-bot b{display:block;font-size:2.4rem;font-weight:800;font-stretch:110%;letter-spacing:-.02em;line-height:1}
+.status{display:inline-flex;align-items:center;gap:.5rem;background:rgba(242,245,241,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:.45rem .8rem;border-radius:99px;font-weight:600}
+.status i{width:.55rem;height:.55rem;border-radius:50%;background:#7BD59A}
+.dots{display:flex;flex-direction:column;gap:.5rem}
+.dots a{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;font-size:.85rem;color:rgba(242,245,241,.7);transition:color .3s}
+.dots a::before{content:"";width:1.4rem;height:2px;background:currentColor;transition:width .4s var(--ease)}
+.dots a.on{color:#fff}.dots a.on::before{width:2.6rem;background:var(--coral)}
+
+/* scrolling side */
+.main{padding:0 clamp(1.5rem,5vw,5rem)}
+.block{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:5rem;border-bottom:1px solid var(--rule)}
+.block:last-child{border-bottom:0}
+.intro h1{font-weight:850;font-size:clamp(3.4rem,8vw,7.4rem);line-height:.86;letter-spacing:-.03em;font-stretch:125%}
+.intro h1 span{display:block}
+.intro h1 .sur{font-stretch:62%;font-weight:300;letter-spacing:-.01em;color:var(--forest-2)}
+.motion .intro h1 span{font-stretch:62%;opacity:0;transition:font-stretch 1.6s var(--ease),opacity .8s var(--ease)}
+.motion.ready .intro h1 span:first-child{font-stretch:125%;opacity:1}
+.motion.ready .intro h1 .sur{font-stretch:88%;opacity:1;transition-delay:.25s}
+.intro .role{margin-top:1.75rem;font-weight:700;font-size:1rem;color:var(--coral-deep);display:flex;align-items:center;gap:.7rem}
+.intro .role::before{content:"";width:2rem;height:2px;background:var(--coral)}
+.intro p.lede{font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.5;max-width:34ch;margin-top:1rem}
+.acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:700;font-size:.95rem;padding:.95rem 1.4rem;border-radius:4px;border:2px solid var(--forest);transition:background .3s,color .3s,gap .3s var(--ease)}
+.btn svg{width:1rem;height:1rem}
+.btn:hover{gap:.9rem}
+.btn.solid{background:var(--forest);color:var(--paper)}
+.btn.solid:hover{background:var(--coral-deep);border-color:var(--coral-deep)}
+.btn.line:hover{background:var(--forest);color:var(--paper)}
+
+.h{font-weight:850;font-stretch:115%;font-size:clamp(2.2rem,4.6vw,3.8rem);letter-spacing:-.025em;line-height:.95;margin-bottom:2rem}
+.h em{font-style:normal;color:var(--coral-deep)}
+.motion .h{font-stretch:62%;opacity:0;transition:font-stretch 1.4s var(--ease),opacity .8s var(--ease)}
+.motion .in .h{font-stretch:115%;opacity:1}
+
+/* accordion */
+.acc{border-top:2px solid var(--forest)}
+.acc details{border-bottom:1px solid var(--rule)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;align-items:center;padding:1.4rem 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc .yr{font-weight:800;font-stretch:120%;font-size:1.3rem;color:var(--coral-deep)}
+.acc .tt b{display:block;font-size:1.25rem;font-weight:750;line-height:1.2}
+.acc .tt span{font-size:.9rem;color:var(--ink-3)}
+.acc .pm{width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid var(--forest);position:relative;transition:background .3s,transform .5s var(--ease)}
+.acc .pm::before,.acc .pm::after{content:"";position:absolute;left:50%;top:50%;width:.8rem;height:1.5px;background:currentColor;translate:-50% -50%}
+.acc .pm::after{rotate:90deg;transition:rotate .5s var(--ease)}
+.acc details[open] .pm{background:var(--forest);color:var(--paper);transform:rotate(180deg)}
+.acc details[open] .pm::after{rotate:0deg}
+.acc summary:hover .tt b{color:var(--coral-deep)}
+.acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.acc details[open] .body{grid-template-rows:1fr}
+.acc .body > div{overflow:hidden;padding-left:6rem}
+.acc .body p{color:var(--ink-2);max-width:56ch;padding-bottom:.8rem}
+.acc .body p:last-child{padding-bottom:1.6rem}
+
+/* path */
+.steps{list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--rule);align-items:baseline}
+.steps b{font-weight:850;font-stretch:125%;font-size:1.9rem;letter-spacing:-.02em;color:var(--forest)}
+.steps li.now b{color:var(--coral-deep)}
+.steps strong{display:block;font-weight:700}
+.steps span{color:var(--ink-3);font-size:.95rem}
+.motion .steps li{opacity:0;translate:-20px 0;transition:opacity .7s var(--ease),translate .7s var(--ease);transition-delay:calc(var(--i) * 120ms)}
+.motion .in .steps li{opacity:1;translate:0 0}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}
+.sk h3{font-weight:800;font-stretch:110%;font-size:1.05rem;padding-bottom:.6rem;border-bottom:2px solid var(--forest);margin-bottom:.6rem}
+.sk ul{list-style:none}
+.sk li{padding:.42rem 0;color:var(--ink-2);border-bottom:1px solid var(--rule);transition:color .25s,translate .3s var(--ease)}
+.sk li:hover{color:var(--coral-deep);translate:6px 0}
+
+/* contact */
+.contact{background:var(--forest);color:var(--paper);margin-inline:calc(clamp(1.5rem,5vw,5rem) * -1);padding-inline:clamp(1.5rem,5vw,5rem);border-bottom:0}
+.contact .h{color:var(--paper)}
+.contact .h em{color:#F2A28C}
+.contact p{color:#C7D3CC;max-width:42ch}
+.mail{display:block;margin-top:2rem;font-weight:800;font-stretch:100%;font-size:clamp(1.25rem,2.6vw,2.1rem);letter-spacing:-.02em;text-decoration:none;word-break:break-all;color:#fff;transition:font-stretch .6s var(--ease),color .3s}
+.mail:hover{font-stretch:118%;color:#F2A28C}
+.contact .btn{border-color:var(--paper);color:var(--paper);margin-top:2rem}
+.contact .btn:hover{background:var(--paper);color:var(--forest)}
+.contact small{display:block;margin-top:4rem;color:#9FB2A8;font-size:.82rem}
+
+.motion .rv{opacity:0;translate:0 26px;transition:opacity 1s var(--ease),translate 1s var(--ease)}
+.motion .rv.in{opacity:1;translate:0 0}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{position:relative;height:78svh}
+  .dots{display:none}
+  .block{min-height:auto;padding-block:4rem}
+  .acc .body > div{padding-left:0}
+  .acc summary{grid-template-columns:3.6rem 1fr auto}
+  .sk{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" aria-label="Photo and navigation">
+    <div class="ph a"><img src="../assets/img/rita-portrait.jpg" alt="Portrait of Rita Chukwuekezie in a black top and gold hoop earrings" width="900" height="966" fetchpriority="high"></div>
+    <div class="ph b"><img src="../assets/img/rita-office.jpg" alt="Rita at her desk in a white shirt and houndstooth pinafore" width="800" height="1000" loading="lazy"></div>
+    <div class="side-top"><span class="mk">RITA C.</span><span class="status"><i></i><span id="clock">Abuja 09:00</span></span></div>
+    <div class="side-bot">
+      <div><b>Abuja</b>Client relations · operations</div>
+      <nav class="dots" aria-label="Sections"><a href="#hello" class="on">Hello</a><a href="#work">Work</a><a href="#path">Path</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="block intro" id="hello" aria-labelledby="nm">
+      <h1 id="nm"><span>Rita</span><span class="sur">Chukwuekezie</span></h1>
+      <p class="role">Client Relationship Officer, FIPHS Infrastructure</p>
+      <p class="lede">I look after clients day to day and make sure what they ask for reaches the right team inside the company.</p>
+      <div class="acts">
+        <a class="btn solid" href="#work">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+        <a class="btn line" href="../assets/rita-chukwuekezie-cv.pdf" download>Download CV</a>
+      </div>
+    </section>
+
+    <section class="block rv" id="work" aria-labelledby="w-h">
+      <h2 class="h" id="w-h">Three jobs, <em>one habit</em>: get the details right.</h2>
+      <div class="acc">
+        <details open>
+          <summary><span class="yr">2026</span><span class="tt"><b>Client Relationship Officer</b><span>FIPHS Infrastructure Limited · Abuja · Nov 2026 to now</span></span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>I manage day-to-day contact with the company's clients: their calls, emails and requests. When a client needs something from another department, I pass it to the right team and keep the client informed until it's done.</p>
+            <p>I also handle client documentation and internal admin, and write the structured reports and client updates senior management uses to make decisions.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="yr">2025</span><span class="tt"><b>Climate services, national service</b><span>NiMet · Abuja · Nov 2025 to Nov 2026</span></span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>I served in Applied Meteorological Services, helping collect, process and check weather and climate data used in the agency's early warning systems.</p>
+            <p>I wrote and formatted climate reports, regular bulletins and executive summaries, and kept records filed to the agency's compliance and quality standards.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="yr">2023</span><span class="tt"><b>Quality assurance lab</b><span>Crown Flour Mills · Apapa, Lagos · May to Nov 2023</span></span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>For my industrial training I ran routine and more involved lab tests on food products against quality benchmarks and regulations.</p>
+            <p>I wrote analytical reports tracking variances against specification and followed the lab's SOPs and PPE rules.</p>
+          </div></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block rv" id="path" aria-labelledby="p-h">
+      <h2 class="h" id="p-h">How I got <em>here</em></h2>
+      <ol class="steps">
+        <li><b>2020</b><div><strong>Started a B.Sc. in Microbiology</strong><span>Chukwuemeka Odumegwu Ojukwu University, Uli</span></div></li>
+        <li><b>2023</b><div><strong>Quality assurance training</strong><span>Crown Flour Mills, Apapa</span></div></li>
+        <li><b>2024</b><div><strong>Graduated</strong><span>Second Class Honours (Lower Division)</span></div></li>
+        <li><b>2025</b><div><strong>National service at NiMet</strong><span>Climate Services, Abuja</span></div></li>
+        <li class="now"><b>2026</b><div><strong>Client Relationship Officer</strong><span>FIPHS Infrastructure, Abuja</span></div></li>
+      </ol>
+    </section>
+
+    <section class="block rv" id="skills" aria-labelledby="s-h">
+      <h2 class="h" id="s-h">What I <em>bring</em></h2>
+      <div class="sk">
+        <div><h3>Clients</h3><ul><li>Client relationship management</li><li>Stakeholder communication</li><li>Client retention</li><li>Customer engagement</li><li>Account servicing</li></ul></div>
+        <div><h3>Operations</h3><ul><li>Process coordination</li><li>Documentation and archiving</li><li>Workflow improvement</li><li>Reporting to management</li></ul></div>
+        <div><h3>Data and quality</h3><ul><li>Data verification</li><li>Record management</li><li>Quality assurance</li><li>SOP adherence and compliance</li></ul></div>
+        <div><h3>Education and tools</h3><ul><li>B.Sc. Microbiology, COOU, 2024</li><li>NYSC certificate, 2026</li><li>Excel, Word, PowerPoint</li></ul></div>
+      </div>
+    </section>
+
+    <section class="block contact rv" id="contact" aria-labelledby="c-h">
+      <h2 class="h" id="c-h">Let's <em>talk</em>.</h2>
+      <p>Email is the best way to reach me. I reply on working days, Monday to Friday.</p>
+      <a class="mail" href="mailto:chinenyechukwuekezie8@gmail.com">chinenyechukwuekezie8@gmail.com</a>
+      <a class="btn" href="../assets/rita-chukwuekezie-cv.pdf" download>Download CV</a>
+      <small>© 2026 Chinenye Rita Chukwuekezie · Photos: Rita's own</small>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,side=document.querySelector('.side'),clock=document.getElementById('clock');
+  function pad(n){return(n<10?'0':'')+n}
+  function tick(){var n=new Date(Date.now()+3600000);clock.textContent='Abuja '+pad(n.getUTCHours())+':'+pad(n.getUTCMinutes())}
+  tick();setInterval(tick,20000);
+  [].forEach.call(document.querySelectorAll('.steps li'),function(li,i){li.style.setProperty('--i',i)});
+  setTimeout(function(){root.classList.add('ready')},80);
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+  var dots=[].slice.call(document.querySelectorAll('.dots a'));
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;
+    dots.forEach(function(d){d.classList.toggle('on',d.getAttribute('href')==='#'+id)});
+    side.classList.toggle('alt',id==='skills'||id==='contact'||id==='path');});},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.block').forEach(function(b){spy.observe(b)});
+})();
+</script>
+</body>
+</html>
