@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "cynthia/index.html"
+        ],
+        "createdAt": "2026-11-28T09:33:01.984Z",
+        "reason": "Claude: services images crossfade; each is hidden only until its service scrolls into view"
+      }
+    ]
+  }
+}
