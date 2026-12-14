@@ -93,6 +93,13 @@ h1 .b{color:var(--blue)}
 .ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between}
 .ff{background:var(--card);border:1px solid var(--line)}
 .ff b{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.1}
+.orgs-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.orgs-h h2{font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.orgs-h p{font-size:.88rem;color:var(--ink-3)}
+.ff .lg{display:block;width:auto;max-width:100%;height:auto;max-height:2.4rem;object-fit:contain;object-position:left center;margin-top:.3rem}
+.yt{display:flex;align-items:center;gap:.6rem}
+.yt img{width:2.4rem;height:2.4rem;border-radius:50%;flex:none}
+.yt b{font-size:.95rem!important;line-height:1.15}
 .ff small,.fb small{font-size:.84rem;color:var(--ink-3)}
 .fb{background:var(--blue);color:#fff;transform:rotateY(180deg)}
 .fb b{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.15}
@@ -112,6 +119,15 @@ h1 .b{color:var(--blue)}
 .prog h3{font-size:clamp(2rem,3.6vw,3.1rem);line-height:1;margin-top:.5rem}
 .prog .role{font-weight:600;margin-top:.6rem}
 .prog p.body{color:var(--ink-2);margin-top:1.1rem;max-width:46ch}
+.ba{width:100%;max-width:34rem;border-collapse:collapse;margin-top:1.8rem;font-size:.9rem;line-height:1.4}
+.ba caption{text-align:left;font-family:var(--display);font-weight:600;font-size:1.05rem;padding-bottom:.6rem}
+.ba th,.ba td{text-align:left;vertical-align:top;padding:.7rem .9rem .7rem 0;border-top:1px solid var(--line)}
+.ba thead th{border-top:0;padding-top:0;padding-bottom:.4rem;font-size:.8rem;font-weight:600}
+.ba thead th:nth-child(2){color:#C8333A}.ba thead th:nth-child(3){color:var(--blue)}
+.ba tbody th{font-weight:600;width:6.5rem}
+.ba td:nth-child(2){color:var(--ink-3)}
+.ba td:nth-child(3){color:var(--ink)}
+@media (max-width:560px){.ba tbody th{width:auto}.ba th,.ba td{padding-right:.6rem}}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
 .chips span{font-size:.85rem;font-weight:500;padding:.35rem .75rem;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .stats{display:flex;gap:1.6rem 2rem;margin-top:1.8rem;flex-wrap:wrap}
@@ -149,6 +165,7 @@ h1 .b{color:var(--blue)}
 .bars{display:flex;align-items:flex-end;gap:.6rem;height:7rem}
 .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;height:100%}
 .bars i{display:block;border-radius:8px 8px 3px 3px;background:#33333D;height:var(--h);transform-origin:bottom;transition:transform 1.3s var(--ease)}
+.bars div:first-child i{background:#E5484D}
 .bars div:last-child i{background:var(--blue)}
 .motion .bars i{transform:scaleY(0)}
 .motion .in .bars i{transform:none}
@@ -249,14 +266,15 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     </div>
   </section>
 
-  <section class="orgs" aria-label="Who I've worked with"><div class="wrap">
+  <section class="orgs" aria-label="Where I've worked"><div class="wrap">
+    <div class="orgs-h"><h2>Where I've worked</h2><p>Hover or tap a card to see what I do there.</p></div>
     <ul class="flips">
-      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>Growth Cooks</b><small>Marketing agency</small></div><div class="fb"><b>Where I work</b><small>Creator programs for brands</small></div></div></li>
-      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>NorthQuest Finance</b><small>Fintech</small></div><div class="fb"><b>Client program</b><small>UGC creators, contracts, payroll</small></div></div></li>
-      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>CashDrive</b><small>Automotive</small></div><div class="fb"><b>Client program</b><small>Creators and sales-linked bonuses</small></div></div></li>
-      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>Hello.cv</b><small>Careers</small></div><div class="fb"><b>Client program</b><small>Creator recruitment</small></div></div></li>
-      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>University of Antwerp</b><small>Research</small></div><div class="fb"><b>Research assistant</b><small>IP law PhD project</small></div></div></li>
-      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>Aunty Akanke</b><small>YouTube</small></div><div class="fb"><b>Video production</b><small>AI-animated stories</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><img src="images/logos/growthcooks.webp" alt="Growth Cooks" class="lg" width="1255" height="120"><small>Marketing agency</small></div><div class="fb"><b>My team. I run program operations</b><small>Creator programs for brands</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><img src="images/logos/northquest.webp" alt="NorthQuest Finance" class="lg" width="348" height="120"><small>Fintech</small></div><div class="fb"><b>I run their creator program</b><small>UGC creators, contracts, payroll</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><img src="images/logos/cashdrive.webp" alt="CashDrive" class="lg" width="518" height="90"><small>Automotive</small></div><div class="fb"><b>I run their creator program</b><small>Creators and sales-linked bonuses</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><img src="images/logos/hellocv.webp" alt="Hello.cv" class="lg" width="280" height="120"><small>Careers</small></div><div class="fb"><b>I run their creator program</b><small>Creator recruitment</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><img src="images/logos/uantwerp.svg" alt="University of Antwerp" class="lg" width="193" height="57"><small>Research</small></div><div class="fb"><b>Research assistant</b><small>IP law PhD project</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><span class="yt"><img src="images/logos/akanke.webp" alt="" width="160" height="160"><b>Tales with Aunty Akanke</b></span><small>YouTube</small></div><div class="fb"><b>Video production</b><small>AI-animated stories</small></div></div></li>
     </ul>
   </div></section>
 
@@ -292,6 +310,13 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
           <p class="role">Specified, built and run by me</p>
           <p class="body">For the NorthQuest creator program I built the operations platform end to end: a 12-step onboarding flow to a signed contract, a posting log capped at two posts a day by server time, a 99-profile creator database, and a payment register that calculates every creator's pay from what they posted.</p>
           <div class="stats"><div><b>99</b><span>creator profiles</span></div><div><b>30+</b><span>person team</span></div><div><b>12</b><span>onboarding steps</span></div></div>
+          <table class="ba"><caption>What changed</caption>
+            <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Contracts</th><td>Separate e-signature step slowed every signing</td><td>Signed inside the onboarding flow</td></tr>
+              <tr><th scope="row">Posting</th><td>Tracking who posted what took time each day</td><td>Creators log posts; the two-a-day cap and duplicate checks run on their own</td></tr>
+              <tr><th scope="row">Payments</th><td>Reconciling each creator's pay took time</td><td>Pay calculated from what each creator posted</td></tr>
+            </tbody></table>
           <div class="chips"><span>Onboarding</span><span>Posting compliance</span><span>Payroll</span><span>Google Apps Script</span></div>
         </div>
         <div class="gallery" data-gallery>
