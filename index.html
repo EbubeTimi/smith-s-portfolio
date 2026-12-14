@@ -84,11 +84,19 @@ h1 .b{color:var(--blue)}
 .tok.pop{transform:scale(1.25)}
 .pipe-foot{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;padding:.8rem .3rem 0;border-top:1px solid #2A2A33;font-size:.82rem;color:#A3A3B2}
 
-/* logos strip */
-.orgs{border-block:1px solid var(--line);margin-top:clamp(3rem,6vw,4.5rem)}
-.orgs .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;padding-block:1.4rem;font-family:var(--display);font-weight:600;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--ink-2);letter-spacing:-.01em}
-.orgs span{transition:color .3s}
-.orgs span:hover{color:var(--blue)}
+/* flip cards */
+.orgs{margin-top:clamp(3rem,6vw,4.5rem)}
+.flips{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem}
+.flip{perspective:900px;height:8.2rem;cursor:pointer}
+.fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.on .fi,.flip:hover .fi,.flip:focus-visible .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between}
+.ff{background:var(--card);border:1px solid var(--line)}
+.ff b{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.1}
+.ff small,.fb small{font-size:.84rem;color:var(--ink-3)}
+.fb{background:var(--blue);color:#fff;transform:rotateY(180deg)}
+.fb b{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.15}
+.fb small{color:#DCE0FF}
 
 /* sections */
 .sec{padding-block:clamp(5rem,10vw,8.5rem)}
@@ -117,6 +125,7 @@ h1 .b{color:var(--blue)}
 .shots{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
 .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;scale:1.03;transition:opacity .7s var(--ease),scale 1.2s var(--ease)}
 .shots img.on{opacity:1;scale:1}
+.shots img.fit{object-fit:contain;background:#F4F4F2}
 .thumbs{display:flex;gap:.45rem;margin-top:.8rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}
 .thumbs::-webkit-scrollbar{display:none}
 .thumbs button{flex:none;border:1.5px solid transparent;border-radius:10px;padding:0;background:none;overflow:hidden;width:6.6rem;opacity:.6;transition:opacity .3s,border-color .3s}
@@ -187,6 +196,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   .id{flex-direction:row;align-items:center;text-align:left}
   .sec-h p{justify-self:start}
   .growth{grid-template-columns:1fr}
+  .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .svc{grid-template-columns:1fr}
   .s:nth-child(odd){border-right:0}
   .s:nth-child(even){padding-left:0}
@@ -205,7 +215,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="me" href="#"><img src="../images/systems/smith_headshot.jpg" alt="" width="900" height="1144">Smith Onyekwereh</a>
+    <a class="me" href="#"><img src="images/systems/smith_headshot.jpg" alt="" width="900" height="1144">Smith Onyekwereh</a>
     <nav aria-label="Sections"><a href="#programs">Programs</a><a href="#growth">Growth</a><a href="#services">Services</a><a href="#about">About</a></nav>
     <a class="btn blue sm" href="#contact">Hire me</a>
   </div>
@@ -215,11 +225,11 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   <section class="hero wrap" aria-labelledby="hl">
     <div class="hero-top">
       <h1 id="hl" aria-label="I run the marketing operations behind creator programs."></h1>
-      <div class="id fade" style="--d:.5s"><img src="../images/systems/smith_headshot.jpg" alt="Smith Onyekwereh in a dark suit and tie" width="900" height="1144" fetchpriority="high"><small><b>Smith Onyekwereh</b>Marketing operations<br>Remote, GMT+1</small></div>
+      <div class="id fade" style="--d:.5s"><img src="images/systems/smith_headshot.jpg" alt="Smith Onyekwereh in a dark suit and tie" width="900" height="1144" fetchpriority="high"><small><b>Smith Onyekwereh</b>Marketing operations<br>Remote, GMT+1</small></div>
     </div>
     <div class="hero-mid">
       <div class="fade" style="--d:.65s">
-        <p class="lede">I manage <b>UGC creator programs</b> end to end: recruitment, contracts, daily posting, payments and reporting. When a program needs better tooling, I spec it and build it with Claude, then run it live.</p>
+        <p class="lede">I manage <b>UGC creator programs</b> end to end: recruitment, contracts, daily posting, payments and reporting. When a program needs better tooling, I spec it, build it and run it.</p>
         <div class="acts"><a class="btn blue" href="#contact">Work with me</a><a class="btn ghost" href="#programs">See the programs</a></div>
       </div>
       <div class="pipe fade" style="--d:.8s" aria-label="Illustration of a creator program moving through its stages">
@@ -235,71 +245,77 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     </div>
   </section>
 
-  <div class="orgs" aria-label="Who I've worked with"><div class="wrap"><span>NorthQuest Finance</span><span>CashDrive</span><span>University of Antwerp</span><span>Tales with Aunty Akanke</span><span>Pidgin Poetry</span></div></div>
+  <section class="orgs" aria-label="Who I've worked with"><div class="wrap">
+    <ul class="flips">
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>Growth Cooks</b><small>Marketing agency</small></div><div class="fb"><b>Where I work</b><small>Creator programs for brands</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>NorthQuest Finance</b><small>Fintech</small></div><div class="fb"><b>Client program</b><small>UGC creators, contracts, payroll</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>CashDrive</b><small>Automotive</small></div><div class="fb"><b>Client program</b><small>Creators and sales-linked bonuses</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>Hello.cv</b><small>Careers</small></div><div class="fb"><b>Client program</b><small>Creator recruitment</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>University of Antwerp</b><small>Research</small></div><div class="fb"><b>Research assistant</b><small>IP law PhD project</small></div></div></li>
+      <li class="flip" tabindex="0"><div class="fi"><div class="ff"><b>Aunty Akanke</b><small>YouTube</small></div><div class="fb"><b>Video production</b><small>AI-animated stories</small></div></div></li>
+    </ul>
+  </div></section>
 
   <section class="sec" id="programs" aria-labelledby="pg">
     <div class="wrap">
-      <div class="sec-h rv"><h2 id="pg">Programs I run right now</h2><p>Two live creator marketing programs, and the operations systems I directed and deployed for each.</p></div>
+      <div class="sec-h rv"><h2 id="pg">The systems behind the programs</h2><p>I work with Growth Cooks, a marketing agency that runs UGC creator programs for brands like NorthQuest Finance, CashDrive and Hello.cv. I run the operations, and I build the tools that keep them moving.</p></div>
 
       <article class="prog rv">
         <div>
-          <p class="meta">Mar 2026 to now · CBN-regulated fintech</p>
-          <h3>NorthQuest Finance</h3>
-          <p class="role">Creator Program Administrative Manager</p>
-          <p class="body">I run a UGC creator program for a 30+ person remote team: recruitment, contract review, a 99-profile creator database, payment tracking and every stakeholder conversation. I directed the build of its operations platform with Claude, from a 12-step onboarding flow to a posting tracker and a live payment register.</p>
+          <p class="meta">2026 · Growth Cooks</p>
+          <h3>Creator recruitment pipeline</h3>
+          <p class="role">Designed and built by me</p>
+          <p class="body">Every creator who applies lands in one review queue. Reviewers filter by phone, city and experience, watch the applicant's video, then pick a tier and a client brand with a single key. Approved creators move to recruiters, and a daily report shows the whole pipeline by step, by brand and by person.</p>
+          <div class="stats"><div><b>1</b><span>queue for every applicant</span></div><div><b>7</b><span>pipeline stages tracked</span></div><div><b>Auto</b><span>reminders to late recruiters</span></div></div>
+          <div class="chips"><span>Supabase and SQL</span><span>Keyboard review</span><span>Tiers and brands</span><span>Daily reports</span></div>
+        </div>
+        <div class="gallery" data-gallery>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Recruitment pipeline</em></div>
+            <div class="shots">
+              <img class="on fit" src="images/systems/gc_review.png" alt="Review queue with an applicant's answers, video, tier and brand choices" width="2000" height="952" loading="lazy" data-cap="Review queue. Filter, watch, then tier and assign in one keystroke.">
+              <img class="fit" src="images/systems/gc_reports.png" alt="Reports page with pipeline, brand and person breakdowns" width="2000" height="952" loading="lazy" data-cap="Reports. The pipeline by step, by brand and by recruiter.">
+            </div>
+          </div>
+          <div class="thumbs" role="group" aria-label="Recruitment pipeline screens"></div>
+          <p class="cap"></p>
+        </div>
+      </article>
+
+      <article class="prog rv">
+        <div>
+          <p class="meta">Mar 2026 · NorthQuest Finance program</p>
+          <h3>Creator operations platform</h3>
+          <p class="role">Specified, built and run by me</p>
+          <p class="body">For the NorthQuest creator program I built the operations platform end to end: a 12-step onboarding flow to a signed contract, a posting log capped at two posts a day by server time, a 99-profile creator database, and a payment register that calculates every creator's pay from what they posted.</p>
           <div class="stats"><div><b>99</b><span>creator profiles</span></div><div><b>30+</b><span>person team</span></div><div><b>12</b><span>onboarding steps</span></div></div>
-          <div class="chips"><span>Recruitment</span><span>Contracts</span><span>Posting compliance</span><span>Payroll</span><span>Reporting</span></div>
+          <div class="chips"><span>Onboarding</span><span>Posting compliance</span><span>Payroll</span><span>Google Apps Script</span></div>
         </div>
         <div class="gallery" data-gallery>
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><em>NorthQuest creator platform</em></div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Creator operations platform</em></div>
             <div class="shots">
-              <img class="on" src="../images/systems/nq_dashboard.png" alt="Admin dashboard showing today's posting activity" width="1440" height="900" data-cap="Admin dashboard. Today at a glance.">
-              <img src="../images/systems/nq_real_posting.png" alt="Posting log where creators record each day's videos" width="1440" height="900" loading="lazy" data-cap="Posting log. Capped at two posts a day by server time, duplicates caught.">
-              <img src="../images/systems/nq_register.png" alt="Payment register with salaries and totals" width="1440" height="900" loading="lazy" data-cap="Payment register. Salary, bonus and totals calculated live.">
-              <img src="../images/systems/nq_real_welcome.png" alt="Onboarding welcome screen" width="1440" height="900" loading="lazy" data-cap="Onboarding. The welcome every new creator meets.">
-              <img src="../images/systems/nq_real_contract.png" alt="Contract signing walkthrough" width="1440" height="900" loading="lazy" data-cap="Onboarding. Contract signing walkthrough.">
-              <img src="../images/systems/nq_database_sheet.png" alt="Creator database spreadsheet" width="1440" height="900" loading="lazy" data-cap="Creator database. Private columns stay admin-only.">
+              <img class="on" src="images/systems/nq_dashboard.png" alt="Admin dashboard showing today's posting activity" width="1440" height="900" loading="lazy" data-cap="Admin dashboard. Today at a glance.">
+              <img src="images/systems/nq_real_posting.png" alt="Posting log where creators record each day's videos" width="1440" height="900" loading="lazy" data-cap="Posting log. Two posts a day by server time, duplicates caught.">
+              <img src="images/systems/nq_register.png" alt="Payment register with salaries and totals" width="1440" height="900" loading="lazy" data-cap="Payment register. Salary, bonus and totals calculated live.">
+              <img src="images/systems/nq_real_welcome.png" alt="Onboarding welcome screen" width="1440" height="900" loading="lazy" data-cap="Onboarding. The welcome every new creator meets.">
+              <img src="images/systems/nq_real_contract.png" alt="Contract signing walkthrough" width="1440" height="900" loading="lazy" data-cap="Onboarding. Contract signing walkthrough.">
+              <img src="images/systems/nq_database_sheet.png" alt="Creator database spreadsheet" width="1440" height="900" loading="lazy" data-cap="Creator database. Private columns stay admin-only.">
             </div>
           </div>
-          <div class="thumbs" role="group" aria-label="NorthQuest screens"></div>
+          <div class="thumbs" role="group" aria-label="Creator operations platform screens"></div>
           <p class="cap"></p>
         </div>
       </article>
-
-      <article class="prog rv">
-        <div>
-          <p class="meta">Mar 2026 to now · Lagos automotive brand</p>
-          <h3>CashDrive</h3>
-          <p class="role">Creator Program Manager</p>
-          <p class="body">I manage creator onboarding, daily posting compliance and payroll. I drafted the creator agreement with a sales-attribution bonus, and directed a payroll system that links each confirmed car sale to the creator whose content brought the buyer in.</p>
-          <div class="stats"><div><b>4</b><span>step creator intake</span></div><div><b>1</b><span>session to build</span></div><div><b>Live</b><span>in production</span></div></div>
-          <div class="chips"><span>Creator agreement</span><span>Sales attribution</span><span>Bonuses</span><span>WhatsApp help desk</span></div>
-        </div>
-        <div class="gallery" data-gallery>
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><em>CashDrive creator payroll</em></div>
-            <div class="shots">
-              <img class="on" src="../images/systems/cd_3_sales_tracker.png" alt="Vehicle sale and bonus tracker" width="1440" height="900" loading="lazy" data-cap="Sale and bonus tracker. Each sale attributed to a creator.">
-              <img src="../images/systems/cd_1_onboarding.png" alt="Creator intake with payment details and contract signature" width="1440" height="900" loading="lazy" data-cap="Creator intake. Payment details and contract signing in one flow.">
-              <img src="../images/systems/cd_2_roster.png" alt="Creator roster with earnings and sales" width="1440" height="900" loading="lazy" data-cap="Creator roster. Earnings and sales at a glance.">
-              <img src="../images/systems/cd_4_payments.png" alt="Payments register with bonuses" width="1440" height="900" loading="lazy" data-cap="Payments register. Bonuses linked to confirmed sales.">
-              <img src="../images/systems/cd_5_whatsapp.png" alt="WhatsApp help desk with pre-filled messages" width="1440" height="900" loading="lazy" data-cap="WhatsApp help desk. Pre-filled creator support messages.">
-            </div>
-          </div>
-          <div class="thumbs" role="group" aria-label="CashDrive screens"></div>
-          <p class="cap"></p>
-        </div>
-      </article>
-      <p class="note">Names and figures in the screenshots are placeholders. The real systems run with live creator and payment records.</p>
+      <p class="note">Names, brands and figures in the screenshots are placeholders to protect the people and clients involved.</p>
     </div>
   </section>
 
   <section class="sec dark" id="growth" aria-labelledby="gr">
     <div class="wrap">
-      <div class="sec-h rv"><h2 id="gr">Audiences I've grown</h2><p>Content and social work where I planned, produced and published, with the numbers to show for it.</p></div>
+      <div class="sec-h rv"><h2 id="gr">Content I've grown</h2><p>Before moving into operations I made and managed content myself. It is why I know what a creator program needs from both sides.</p></div>
       <div class="growth">
-        <article class="g rv"><p class="what"><b>Tales with Aunty Akanke</b>AI-animated Yoruba stories on YouTube</p><p class="num" data-to="10900" data-fmt="k">10.9K</p><div class="bars"><div><i style="--h:4%"></i><small>108 at start</small></div><div><i style="--h:100%"></i><small>10.9K in 9 months</small></div></div><img src="../images/systems/proof_youtube_channel.jpg" alt="YouTube channel page for Tales with Aunty Akanke" width="900" height="453" loading="lazy"></article>
-        <article class="g rv"><p class="what"><b>Single video</b>My best-performing AI-animated piece</p><p class="num" data-to="382000" data-fmt="k">382K</p><div class="bars"><div><i style="--h:25%"></i><small>94K, a strong video</small></div><div><i style="--h:100%"></i><small>382K views</small></div></div><img src="../images/systems/proof_youtube_views.jpg" alt="YouTube videos tab showing view counts up to 382K" width="900" height="490" loading="lazy"></article>
-        <article class="g rv"><p class="what"><b>Pidgin Poetry</b>Instagram, as Managing Editor</p><p class="num" data-to="491">491</p><div class="bars"><div><i style="--h:6%"></i><small>20 at start</small></div><div><i style="--h:100%"></i><small>491 in 5 months</small></div></div><img src="../images/systems/proof_pidginpoetry.jpg" alt="Pidgin Poetry Instagram profile" width="900" height="521" loading="lazy"></article>
+        <article class="g rv"><p class="what"><b>Tales with Aunty Akanke</b>AI-animated Yoruba stories on YouTube</p><p class="num" data-to="10900" data-fmt="k">10.9K</p><div class="bars"><div><i style="--h:4%"></i><small>108 at start</small></div><div><i style="--h:100%"></i><small>10.9K in 9 months</small></div></div><img src="images/systems/proof_youtube_channel.jpg" alt="YouTube channel page for Tales with Aunty Akanke" width="900" height="453" loading="lazy"></article>
+        <article class="g rv"><p class="what"><b>Single video</b>My best-performing AI-animated piece</p><p class="num" data-to="382000" data-fmt="k">382K</p><div class="bars"><div><i style="--h:25%"></i><small>94K, a strong video</small></div><div><i style="--h:100%"></i><small>382K views</small></div></div><img src="images/systems/proof_youtube_views.jpg" alt="YouTube videos tab showing view counts up to 382K" width="900" height="490" loading="lazy"></article>
+        <article class="g rv"><p class="what"><b>Pidgin Poetry</b>Instagram, as Managing Editor</p><p class="num" data-to="491">491</p><div class="bars"><div><i style="--h:6%"></i><small>20 at start</small></div><div><i style="--h:100%"></i><small>491 in 5 months</small></div></div><img src="images/systems/proof_pidginpoetry.jpg" alt="Pidgin Poetry Instagram profile" width="900" height="521" loading="lazy"></article>
       </div>
     </div>
   </section>
@@ -309,7 +325,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
       <div class="sec-h rv"><h2 id="sv">What I can run for you</h2><p>Hire me for one of these, or for the whole program from first creator to final payment.</p></div>
       <div class="svc rv">
         <div class="s"><h3>Creator and influencer programs</h3><p>Sourcing, vetting, contracts, onboarding, posting schedules and the weekly report your manager actually reads.</p></div>
-        <div class="s"><h3>Marketing operations systems</h3><p>Trackers, payment registers, onboarding flows and dashboards, specified by me and built with Claude and Google Apps Script.</p></div>
+        <div class="s"><h3>Marketing operations systems</h3><p>Recruitment pipelines, trackers, payment registers, onboarding flows and reports, built on Supabase, SQL and Google Apps Script.</p></div>
         <div class="s"><h3>Content and social</h3><p>Editorial calendars, Canva graphics, newsletters on Mailchimp, and AI video with Kling, Wan 2.1 and CapCut.</p></div>
         <div class="s"><h3>Admin that keeps it moving</h3><p>Inbox, calendar, recruitment pipelines, meeting minutes and contract review, handled without dropping a thread.</p></div>
       </div>
@@ -318,14 +334,14 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 
   <section class="sec" id="about" aria-labelledby="ab" style="padding-top:0">
     <div class="wrap bg">
-      <figure class="rv"><img src="../images/systems/smith_hackathon.jpg" alt="Smith seated in front of a JusticeTech Hackathon banner" width="1100" height="1467" loading="lazy"><figcaption>At the JusticeTech Hackathon and Accelerator</figcaption></figure>
+      <figure class="rv"><img src="images/systems/smith_hackathon.jpg" alt="Smith seated in front of a JusticeTech Hackathon banner" width="1100" height="1467" loading="lazy"><figcaption>At the JusticeTech Hackathon and Accelerator</figcaption></figure>
       <div class="rv">
         <h2 id="ab" style="font-size:clamp(2.2rem,4.6vw,4rem);line-height:.98;letter-spacing:-.045em">A law degree, a research job in Belgium, and a habit of building systems.</h2>
         <ul class="facts">
           <li><b>Education</b><span>LLB, Niger Delta University. Barrister-at-Law, Nigerian Law School, call to bar in view.</span></li>
           <li><b>Research</b><span>Remote research assistant on an IP law PhD at the University of Antwerp and MIPLC. Built a 90+ contact stakeholder database.</span></li>
           <li><b>Certified</b><span>ALX Virtual Assistant, 2024</span></li>
-          <li><b>Tools</b><span>Claude, ChatGPT, Google Apps Script, Google Workspace, Asana, ClickUp, Trello, Canva, CapCut, Kling, Mailchimp, Slack</span></li>
+          <li><b>Tools</b><span>Claude Code, Codex, Google Apps Script, Supabase and SQL, Vercel, Google Workspace, Asana, ClickUp, Canva, CapCut, Kling, Mailchimp, Slack</span></li>
         </ul>
         <blockquote>"Your contributions were invaluable, and I truly appreciate your hard work and enthusiasm."<cite>Seun Lari-Williams, PhD Researcher, University of Antwerp</cite></blockquote>
       </div>
@@ -374,6 +390,9 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     if(motion&&'IntersectionObserver' in window){var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(g);timer=setInterval(function(){if(vis)show((cur+1)%imgs.length)},3800)}
   });
 
+  var flips=[].slice.call(document.querySelectorAll('.flip'));
+  flips.forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')})});
+  if(motion&&flips.length){var fi=0;setInterval(function(){var f=flips[fi%flips.length];f.classList.add('on');setTimeout(function(){f.classList.remove('on')},2200);fi++},1300)}
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
   function countUp(el){var to=+el.dataset.to,fmt=el.dataset.fmt,s=null;function f(v){return fmt==='k'?(v>=1000?(v>=100000?Math.round(v/1000)+'K':(v/1000).toFixed(1).replace('.0','')+'K'):String(Math.round(v))):String(Math.round(v))}
     if(!motion){el.textContent=f(to);return}requestAnimationFrame(function st(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1600),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(st)})}
