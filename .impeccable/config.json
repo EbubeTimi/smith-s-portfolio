@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-14T13:36:14.396Z",
         "reason": "Claude: gallery screenshots crossfade; each hidden only until it is the active slide"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T14:15:16.949Z",
+        "reason": "Inactive crossfade gallery slides"
       }
     ]
   }

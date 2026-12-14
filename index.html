@@ -114,7 +114,7 @@ h1 .b{color:var(--blue)}
 .prog p.body{color:var(--ink-2);margin-top:1.1rem;max-width:46ch}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
 .chips span{font-size:.85rem;font-weight:500;padding:.35rem .75rem;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.stats{display:flex;gap:2rem;margin-top:1.8rem;flex-wrap:wrap}
+.stats{display:flex;gap:1.6rem 2rem;margin-top:1.8rem;flex-wrap:wrap}
 .stats b{display:block;font-family:var(--display);font-size:2.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
 .stats span{font-size:.88rem;color:var(--ink-3)}
 .gallery{position:relative}
@@ -126,6 +126,10 @@ h1 .b{color:var(--blue)}
 .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;scale:1.03;transition:opacity .7s var(--ease),scale 1.2s var(--ease)}
 .shots img.on{opacity:1;scale:1}
 .shots img.fit{object-fit:contain;background:#F4F4F2}
+.shots{cursor:zoom-in}
+#zoom{border:0;padding:0;margin:auto;width:min(94vw,1600px);max-width:none;max-height:94vh;outline:0;overflow:hidden;border-radius:10px;background:transparent;cursor:zoom-out}
+#zoom::backdrop{background:rgba(15,15,18,.86)}
+#zoom img{display:block;width:100%;height:auto;max-height:94vh;object-fit:contain}
 .thumbs{display:flex;gap:.45rem;margin-top:.8rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}
 .thumbs::-webkit-scrollbar{display:none}
 .thumbs button{flex:none;border:1.5px solid transparent;border-radius:10px;padding:0;background:none;overflow:hidden;width:6.6rem;opacity:.6;transition:opacity .3s,border-color .3s}
@@ -176,7 +180,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 /* contact */
 .contact{background:var(--blue);color:#fff;border-radius:28px;padding:clamp(2.5rem,6vw,5rem);position:relative;overflow:hidden}
 .contact h2{font-size:clamp(2.8rem,8vw,7.5rem);line-height:.9;letter-spacing:-.055em;max-width:10ch}
-.contact p{color:#DCE0FF;margin-top:1.2rem;max-width:42ch;font-size:1.1rem}
+.contact p{color:#DCE0FF;margin-top:1.8rem;max-width:42ch;font-size:1.1rem}
 .mail{display:inline-block;margin-top:2rem;font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3.4vw,2.4rem);letter-spacing:-.03em;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5);transition:border-color .3s;word-break:break-all}
 .mail:hover{border-color:#fff}
 .links{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
@@ -234,7 +238,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
       </div>
       <div class="pipe fade" style="--d:.8s" aria-label="Illustration of a creator program moving through its stages">
         <div class="pipe-top"><b>Creator program</b><span class="live"><i></i>Running</span></div>
-        <div class="lanes" id="lanes">
+        <div class="lanes" id="lanes" aria-hidden="true">
           <div class="lane"><b>Recruited</b><div><span data-c="0">0</span><small>sourced and vetted</small></div></div>
           <div class="lane"><b>Onboarded</b><div><span data-c="1">0</span><small>contract signed</small></div></div>
           <div class="lane"><b>Posting</b><div><span data-c="2">0</span><small>2 posts a day</small></div></div>
@@ -266,7 +270,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
           <h3>Creator recruitment pipeline</h3>
           <p class="role">Designed and built by me</p>
           <p class="body">Every creator who applies lands in one review queue. Reviewers filter by phone, city and experience, watch the applicant's video, then pick a tier and a client brand with a single key. Approved creators move to recruiters, and a daily report shows the whole pipeline by step, by brand and by person.</p>
-          <div class="stats"><div><b>1</b><span>queue for every applicant</span></div><div><b>7</b><span>pipeline stages tracked</span></div><div><b>Auto</b><span>reminders to late recruiters</span></div></div>
+          <div class="stats"><div><b>1 key</b><span>to tier an applicant<br>and assign a brand</span></div><div><b>7 stages</b><span>tracked, from applied<br>to hired</span></div><div><b>Daily</b><span>email nudges to<br>late recruiters</span></div></div>
           <div class="chips"><span>Supabase and SQL</span><span>Keyboard review</span><span>Tiers and brands</span><span>Daily reports</span></div>
         </div>
         <div class="gallery" data-gallery>
@@ -360,6 +364,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   </section>
 </main>
 
+<dialog id="zoom" aria-label="Enlarged screenshot"><img alt=""></dialog>
 <script>
 (function(){
   var root=document.documentElement,motion=root.classList.contains('motion');
@@ -382,21 +387,23 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
       if(t){t.el.classList.add('pop');setTimeout(function(){t.el.classList.remove('pop')},450)}layout()},1100)}
 
   // galleries
+  var zoom=document.getElementById('zoom'),zi=zoom&&zoom.querySelector('img');
+  if(zoom&&zoom.showModal){zoom.addEventListener('click',function(){zoom.close()})}else zoom=null;
   document.querySelectorAll('[data-gallery]').forEach(function(g){
     var imgs=[].slice.call(g.querySelectorAll('.shots img')),th=g.querySelector('.thumbs'),cap=g.querySelector('.cap'),cur=0,timer;
     imgs.forEach(function(im,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',im.alt);b.setAttribute('aria-pressed',i===0);b.innerHTML='<img src="'+im.getAttribute('src')+'" alt="" loading="lazy">';b.addEventListener('click',function(){show(i);clearInterval(timer)});th.appendChild(b)});
     function show(i){cur=i;imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});[].forEach.call(th.children,function(b,k){b.setAttribute('aria-pressed',k===i)});cap.textContent=imgs[i].dataset.cap}
     show(0);
-    if(motion&&'IntersectionObserver' in window){var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(g);timer=setInterval(function(){if(vis)show((cur+1)%imgs.length)},3800)}
+    if(motion&&'IntersectionObserver' in window){var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(g);var hold=false;g.addEventListener('mouseenter',function(){hold=true});g.addEventListener('mouseleave',function(){hold=false});g.addEventListener('focusin',function(){hold=true});g.addEventListener('focusout',function(){hold=false});timer=setInterval(function(){if(vis&&!hold&&!(zoom&&zoom.open))show((cur+1)%imgs.length)},4500)}
+    g.querySelector('.shots').addEventListener('click',function(){if(!zoom)return;zi.src=imgs[cur].getAttribute('src');zi.alt=imgs[cur].alt;zoom.showModal()});
   });
 
   var flips=[].slice.call(document.querySelectorAll('.flip'));
-  flips.forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')})});
-  if(motion&&flips.length){var fi=0;setInterval(function(){var f=flips[fi%flips.length];f.classList.add('on');setTimeout(function(){f.classList.remove('on')},2200);fi++},1300)}
+  flips.forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('on')}})});
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
   function countUp(el){var to=+el.dataset.to,fmt=el.dataset.fmt,s=null;function f(v){return fmt==='k'?(v>=1000?(v>=100000?Math.round(v/1000)+'K':(v/1000).toFixed(1).replace('.0','')+'K'):String(Math.round(v))):String(Math.round(v))}
     if(!motion){el.textContent=f(to);return}requestAnimationFrame(function st(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1600),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(st)})}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(countUp);io.unobserve(e.target)})},{rootMargin:'0px 0px -12% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(countUp);io.unobserve(e.target)})},{rootMargin:innerWidth<700?'0px':'0px 0px -12% 0px'});
   document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
   var links=[].slice.call(document.querySelectorAll('.top nav a'));
   var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
