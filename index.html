@@ -54,10 +54,6 @@ h1 .w > span{display:inline-block}
 .motion h1 .w > span{transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 55ms + 100ms)}
 .motion.ready h1 .w > span{transform:none}
 h1 .b{color:var(--blue)}
-.id{display:flex;flex-direction:column;align-items:flex-end;gap:.8rem;text-align:right}
-.id img{width:clamp(110px,12vw,160px);aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:16px;filter:grayscale(.15)}
-.id small{font-size:.9rem;color:var(--ink-3);line-height:1.4}
-.id small b{display:block;color:var(--ink);font-weight:600}
 .hero-mid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(2rem,4vw,3rem);align-items:start}
 .lede{font-size:clamp(1.12rem,1.6vw,1.3rem);line-height:1.5;color:var(--ink-2);max-width:38ch}
 .lede b{color:var(--ink);font-weight:600}
@@ -211,10 +207,24 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 
 .motion .rv{opacity:0;translate:0 26px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
 .motion .rv.in{opacity:1;translate:0 0}
+/* hero intro */
+h2,h3{text-wrap:balance}
+.hero-top{grid-template-columns:1fr}
+h1{max-width:none;font-size:clamp(2.7rem,5.2vw,5rem)}
+.intro{display:flex;gap:1.2rem;align-items:flex-start}
+.me-ph{width:clamp(84px,7.5vw,108px);flex:none;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:14px;filter:grayscale(.15)}
+/* project two: wide */
+.prog{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.prog.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:2.4rem}
+.prog.wide .gallery{grid-column:1/-1;order:-1}
+.prog.wide .ba{max-width:none;margin-top:0}
+.ba-wrap{align-self:start}
+/* service proof */
+.s .pr{margin-top:1rem;font-size:.92rem;font-weight:600;color:var(--ink);max-width:46ch}
+
 @media (max-width:980px){
   .top nav{display:none}
   .hero-top,.hero-mid,.sec-h,.prog,.bg{grid-template-columns:1fr}
-  .id{flex-direction:row;align-items:center;text-align:left}
   .sec-h p{justify-self:start}
   .growth{grid-template-columns:1fr}
   .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -222,10 +232,14 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   .s:nth-child(odd){border-right:0}
   .s:nth-child(even){padding-left:0}
   .prog .gallery{order:2}
+  .prog.wide .gallery{order:-1;grid-column:auto}
+  .prog.wide{row-gap:1.6rem;grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .lanes{height:10.5rem;gap:.35rem}
   .lane b{font-size:.72rem}
+  .me-ph{width:68px}
+  .intro{gap:.9rem}
   .tok{width:1.5rem;height:1.5rem;font-size:.62rem}
   .lane{padding:.55rem .5rem}
   .lane span{font-size:1.5rem}
@@ -272,11 +286,10 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   <section class="hero wrap" aria-labelledby="hl">
     <div class="hero-top">
       <h1 id="hl" aria-label="I run the marketing operations behind creator programs."></h1>
-      <div class="id fade" style="--d:.5s"><img src="images/systems/smith_headshot.jpg" alt="Smith Onyekwereh in a dark suit and tie" width="900" height="1144" fetchpriority="high"><small><b>Smith Onyekwereh</b>Marketing operations<br>Remote, GMT+1</small></div>
     </div>
     <div class="hero-mid">
       <div class="fade" style="--d:.65s">
-        <p class="lede">I manage <b>UGC creator programs</b> end to end: recruitment, contracts, daily posting, payments and reporting. When a program needs better tooling, I spec it, build it and run it.</p>
+        <div class="intro"><img class="me-ph" src="images/systems/smith_headshot.jpg" alt="Smith Onyekwereh in a dark suit and tie" width="900" height="1144" fetchpriority="high"><p class="lede">I manage <b>UGC creator programs</b> end to end: recruitment, contracts, daily posting, payments and reporting. When a program needs better tooling, I spec it, build it and run it.</p></div>
         <div class="acts"><a class="btn blue" href="#contact">Work with me</a><a class="btn ghost" href="#programs">See the programs</a></div>
       </div>
       <div class="pipe fade" style="--d:.8s" aria-label="Illustration of a creator program moving through its stages">
@@ -329,13 +342,16 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
         </div>
       </article>
 
-      <article class="prog rv">
+      <article class="prog wide rv">
         <div>
           <p class="meta">Mar 2026 · NorthQuest Finance program</p>
           <h3>Creator operations platform</h3>
           <p class="role">Specified, built and run by me</p>
           <p class="body">For the NorthQuest creator program I built the operations platform end to end: a 12-step onboarding flow to a signed contract, a posting log capped at two posts a day by server time, a 99-profile creator database, and a payment register that calculates every creator's pay from what they posted.</p>
           <div class="stats"><div><b>150+</b><span>creators supported</span></div><div><b>118+</b><span>contracts signed</span></div><div><b>100+</b><span>hours of admin saved</span></div></div>
+          <div class="chips"><span>Onboarding</span><span>Posting compliance</span><span>Payroll</span><span>Google Apps Script</span></div>
+        </div>
+        <div class="ba-wrap">
           <table class="ba"><caption>What changed</caption>
             <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
             <tbody>
@@ -343,7 +359,6 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
               <tr><th scope="row">Posting</th><td>Tracking who posted what took time each day</td><td>Creators log posts; the two-a-day cap and duplicate checks run on their own</td></tr>
               <tr><th scope="row">Payments</th><td>Month-end pay reconciliation took days</td><td>Takes minutes. Pay is calculated from what each creator logged</td></tr>
             </tbody></table>
-          <div class="chips"><span>Onboarding</span><span>Posting compliance</span><span>Payroll</span><span>Google Apps Script</span></div>
         </div>
         <div class="gallery" data-gallery>
           <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Creator operations platform</em></div>
@@ -379,10 +394,10 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     <div class="wrap">
       <div class="sec-h rv"><h2 id="sv">What I can run for you</h2><p>Hire me for one of these, or for the whole program from first creator to final payment.</p></div>
       <div class="svc rv">
-        <div class="s"><h3>Creator and influencer programs</h3><p>Sourcing, vetting, contracts, onboarding, posting schedules and the weekly report your manager actually reads.</p></div>
-        <div class="s"><h3>Marketing operations systems</h3><p>Recruitment pipelines, trackers, payment registers, onboarding flows and reports, built on Supabase, SQL and Google Apps Script.</p></div>
-        <div class="s"><h3>Content and social</h3><p>Editorial calendars, Canva graphics, newsletters on Mailchimp, and AI video with Kling, Wan 2.1 and CapCut.</p></div>
-        <div class="s"><h3>Admin that keeps it moving</h3><p>Inbox, calendar, recruitment pipelines, meeting minutes and contract review, handled without dropping a thread.</p></div>
+        <div class="s"><h3>Creator and influencer programs</h3><p>Sourcing, vetting, contracts, onboarding, posting schedules and the weekly report your manager actually reads.</p><p class="pr">150+ creators supported across client programs.</p></div>
+        <div class="s"><h3>Marketing operations systems</h3><p>Recruitment pipelines, trackers, payment registers, onboarding flows and reports, built on Supabase, SQL and Google Apps Script.</p><p class="pr">1,500+ applications through my pipeline. 118+ contracts through my e-signature system.</p></div>
+        <div class="s"><h3>Reporting and payments</h3><p>Daily pipeline reports, recruiter and creator follow-ups, and month-end payment checks against what each creator posted.</p><p class="pr">Month-end reconciliation cut from days to minutes.</p></div>
+        <div class="s"><h3>Content and social</h3><p>Editorial calendars, Canva graphics, newsletters on Mailchimp, and AI video with Kling, Wan 2.1 and CapCut.</p><p class="pr">A YouTube channel grown from 108 to 10.9K subscribers in 9 months.</p></div>
       </div>
     </div>
   </section>
