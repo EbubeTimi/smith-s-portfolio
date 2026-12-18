@@ -224,12 +224,38 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   .prog .gallery{order:2}
 }
 @media (max-width:520px){
-  .lanes{height:13rem;gap:.35rem}
+  .lanes{height:10.5rem;gap:.35rem}
+  .lane b{font-size:.72rem}
   .tok{width:1.5rem;height:1.5rem;font-size:.62rem}
   .lane{padding:.55rem .5rem}
   .lane span{font-size:1.5rem}
   .lane small{display:none}
   .facts li{grid-template-columns:1fr;gap:.2rem}
+  .sec{padding-block:3.6rem}
+  .hero{padding-bottom:2.2rem}
+  .orgs{margin-top:1.5rem}
+  .orgs-h{margin-bottom:.8rem}
+  .flip{height:7.2rem}
+  .ff,.fb{padding:.85rem;border-radius:14px}
+  .ff .lg{max-height:2rem}
+  .sec-h{margin-bottom:2rem}
+  .prog{gap:1.6rem}
+  .prog{padding-block:2.6rem}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+  .stats b{font-size:1.7rem}
+  .stats span{font-size:.78rem;line-height:1.35;display:block;margin-top:.3rem}
+  .stats br{display:none}
+  .ba{font-size:.84rem}
+  .ba tbody th{width:4.8rem}
+  .cap::after{content:" Tap the screen to enlarge it."}
+  .g{padding:1.3rem;gap:1rem}
+  .g .num{font-size:2.8rem}
+  .bars{height:4.2rem}
+  .s{padding:1.5rem 0 1.6rem}
+  .bg figure{aspect-ratio:4/3}
+  .bg figure img{object-position:center 30%}
+  .contact{padding:2rem 1.4rem}
+  .mail{font-size:min(1.25rem,5.4vw);word-break:normal;overflow-wrap:anywhere;margin-top:1.4rem}
 }
 </style>
 </head>
@@ -287,9 +313,9 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
           <p class="meta">2026 · Growth Cooks</p>
           <h3>Creator recruitment pipeline</h3>
           <p class="role">Designed and built by me</p>
-          <p class="body">Every creator who applies lands in one review queue. Reviewers filter by phone, city and experience, watch the applicant's video, then pick a tier and a client brand with a single key. Approved creators move to recruiters, and a daily report shows the whole pipeline by step, by brand and by person.</p>
-          <div class="stats"><div><b>1,500+</b><span>creator applications<br>managed</span></div><div><b>7 stages</b><span>tracked, from applied<br>to hired</span></div><div><b>1 key</b><span>to tier an applicant<br>and assign a brand</span></div></div>
-          <div class="chips"><span>Supabase and SQL</span><span>Keyboard review</span><span>Tiers and brands</span><span>Daily reports</span></div>
+          <p class="body">Applications come in through Google Forms and feed a Supabase database, so every creator who applies lands in one review queue. Reviewers filter by phone, city and experience, watch the applicant's video, then pick a tier and a client brand with a single key. Approved creators move to recruiters, and a daily report shows the whole pipeline by step, by brand and by person.</p>
+          <div class="stats"><div><b>1,500+</b><span>creator applications <br>managed</span></div><div><b>7 stages</b><span>tracked, from applied <br>to hired</span></div><div><b>1 key</b><span>to tier an applicant <br>and assign a brand</span></div></div>
+          <div class="chips"><span>Supabase and SQL</span><span>Google Forms</span><span>Keyboard review</span><span>Tiers and brands</span><span>Daily reports</span></div>
         </div>
         <div class="gallery" data-gallery>
           <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Recruitment pipeline</em></div>
@@ -367,7 +393,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
       <div class="rv">
         <h2 id="ab" style="font-size:clamp(2.2rem,4.6vw,4rem);line-height:.98;letter-spacing:-.045em">A law degree, a research job in Belgium, and a habit of building systems.</h2>
         <ul class="facts">
-          <li><b>Education</b><span>LLB, Niger Delta University. Barrister-at-Law, Nigerian Law School. Called to the Nigerian Bar, July 2026.</span></li>
+          <li><b>Education</b><span>LLB, Niger Delta University. Barrister-at-Law, Nigerian Law School. Called to the Nigerian Bar.</span></li>
           <li><b>Research</b><span>Remote research assistant on an IP law PhD at the University of Antwerp and MIPLC. Built a 90+ contact stakeholder database.</span></li>
           <li><b>Certified</b><span>ALX Virtual Assistant, 2024</span></li>
           <li><b>Tools</b><span>Claude Code, Codex, Google Apps Script, Supabase and SQL, Vercel, Google Workspace, Asana, ClickUp, Canva, CapCut, Kling, Mailchimp, Slack</span></li>
